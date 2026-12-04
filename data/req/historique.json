@@ -1,0 +1,34 @@
+{
+ "_source": "Registraire des entreprises du Québec, Registre des entreprises (données ouvertes), Données Québec, extraction du 2026-12-04. Licence CC BY-NC-SA 4.0. Renseignements déclarés par les entreprises; adresses des personnes physiques absentes du jeu de données.",
+ "serie": [
+  {
+   "date": "2026-12-04",
+   "total_actives": 2746,
+   "par_municipalite": {
+    "Lac-Mégantic": 706,
+    "Frontenac": 211,
+    "Lambton": 291,
+    "Nantes": 150,
+    "Notre-Dame-des-Bois": 116,
+    "Stratford": 151,
+    "Lac-Drolet": 127,
+    "Saint-Ludger": 161,
+    "Marston": 75,
+    "Sainte-Cécile-de-Whitton": 108,
+    "Saint-Romain": 124,
+    "Audet": 76,
+    "Saint-Sébastien": 96,
+    "Saint-Augustin-de-Woburn": 87,
+    "Stornoway": 92,
+    "Saint-Robert-Bellarmin": 27,
+    "Piopolis": 73,
+    "Milan": 49,
+    "Val-Racine": 26
+   },
+   "par_rattachement": {
+    "etablissement": 391,
+    "domicile": 2355
+   }
+  }
+ ]
+}

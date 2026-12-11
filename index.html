@@ -861,6 +861,75 @@ h2,h3{font-family:'Fraunces',serif;letter-spacing:-.01em}
 .sn:focus-visible,.ni:focus-visible{outline:2px solid var(--g400);outline-offset:-2px}
 @media print{.subnav{display:none!important}}
 .det-no{width:26px;height:26px;border-radius:50%;background:var(--sa50);border:1px solid var(--sa100);color:var(--sa800);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+/* ═══ UX-UI v4.26 ═══
+   En-tête sur une seule ligne, menu Données, navigation en tiroir sous 900 px,
+   icônes au trait à la place des émojis, repères de focus au clavier. */
+.ic{width:1em;height:1em;vertical-align:-.13em;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.72;display:inline-block}
+.tr-biz-ic .ic{width:18px;height:18px;opacity:.9}
+.co-status-tag::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:.08em;opacity:.85}
+.co-status-tag{white-space:nowrap}
+:root{--hh:62px}
+.pillar-bar{flex-wrap:nowrap;height:var(--hh)}
+.pb-right{order:0;flex-basis:auto;height:auto;border-top:none;border-left:1px solid var(--border);background:none;justify-content:flex-end;overflow:visible}
+.pillar-tabs{min-width:0}
+.pt-court{display:none}
+.pb-burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin:auto 0 auto 8px;border:none;background:none;border-radius:8px;color:var(--g700);cursor:pointer;flex-shrink:0}
+.pb-burger:hover{background:var(--bg)}
+.pb-menu{position:relative}
+.pb-chev{margin-left:7px;vertical-align:-1px;transition:transform .15s}
+#donBtn[aria-expanded="true"] .pb-chev{transform:rotate(180deg)}
+.pb-pop{position:absolute;right:0;top:calc(100% + 8px);width:300px;background:var(--white);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh-lg);padding:6px;z-index:120}
+.pb-pop[hidden]{display:none}
+.pb-pop-t{font-size:11.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--muted2);padding:10px 10px 4px}
+.pb-it{display:block;width:100%;text-align:left;border:none;background:none;padding:8px 10px;border-radius:7px;cursor:pointer;font-family:'DM Sans',system-ui,sans-serif;color:var(--text)}
+.pb-it b{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.pb-it span{display:block;font-size:12.5px;color:var(--muted);line-height:1.35;margin-top:1px}
+.pb-it:hover,.pb-it:focus-visible{background:var(--g50)}
+.pb-it-m{display:none}
+.nav-bd{display:none}
+@media(max-width:1560px){
+  :root{--hh:62px}
+  .pillar-bar{flex-wrap:nowrap;height:var(--hh)}
+  .pb-right{order:0;flex-basis:auto;height:auto;border-top:none;border-left:1px solid var(--border);background:none;justify-content:flex-end}
+}
+@media(max-width:1320px){.pt-pill{display:none}.pt-inner{padding:0 14px}.pb-brand{min-width:0}}
+@media(max-width:1120px){.pt-long{display:none}.pt-court{display:inline}.pt-inner{padding:0 16px}}
+@media(max-width:900px){
+  :root{--hh:104px}
+  .pillar-bar{flex-wrap:wrap;height:auto}
+  .pb-burger{display:flex;height:56px;margin:0 0 0 6px}
+  .pb-brand{flex:1;min-width:0;height:56px;padding:0 8px;border-right:none}
+  .pb-brand-logo{height:36px;margin-right:10px}
+  .pb-brand-text .org,.pb-brand-text .ver{display:none}
+  .pb-brand-text .name{margin-top:0;font-size:14.5px}
+  .pb-right{height:56px;border-left:none;padding:0 12px 0 4px;overflow:visible}
+  .pb-leg,.pb-rap{display:none}
+  .pb-it-m{display:block}
+  .pillar-tabs{order:3;flex-basis:100%;height:48px;border-top:1px solid var(--border);overflow:visible}
+  .pt{flex:1;justify-content:center}
+  .pt-inner{padding:0 6px;justify-content:center;width:100%}
+  .pt-title{font-size:14.5px}
+  .sidebar{display:flex;position:fixed;left:0;top:0;bottom:0;height:100%;min-height:0;width:min(84vw,300px);z-index:200;transform:translateX(-102%);transition:transform .22s ease;box-shadow:var(--sh-lg);visibility:hidden}
+  body.nav-on .sidebar{transform:none;visibility:visible}
+  body.nav-on{overflow:hidden}
+  body.nav-on .nav-bd{display:block;position:fixed;inset:0;background:rgba(0,34,47,.45);z-index:190}
+  .sidebar .ni{padding:12px 12px;font-size:15px}
+  .content{padding:18px 16px}
+  .section-header{flex-wrap:wrap;gap:8px}
+  .pb-pop{position:fixed;right:8px;left:8px;top:60px;width:auto}
+  .subnav{margin-left:-16px;margin-right:-16px;padding:0 8px}
+  .gx-frais-i{text-align:left;justify-content:flex-start;flex-wrap:wrap;border-radius:14px}
+}
+@media(prefers-reduced-motion:reduce){.sidebar,.view{transition:none;animation:none}}
+/* Carte : la fiche suit la légende, la source descend au pied du panneau */
+.gc-cote .gc-fiche{margin-top:0}
+.gc-cote .gc-src{margin-top:auto}
+/* Focus visible au clavier sur tout ce qui se clique */
+.btn:focus-visible,.pt:focus-visible,.ft:focus-visible,.pb-burger:focus-visible,.co-select:focus-visible,.gc-sel:focus-visible,.gc-btn:focus-visible,[role="button"]:focus-visible,a:focus-visible{outline:2px solid var(--g500);outline-offset:2px;border-radius:6px}
+.pt:focus-visible{outline-offset:-3px}
+/* Le survol d'un bouton plein gardait un fond pâle sous un texte blanc */
+.btn-p:hover{background:var(--pillar-color);border-color:var(--pillar-color)}
+@media print{.pb-burger,.nav-bd{display:none!important}}
 </style>
 </head>
 <body>
@@ -871,12 +940,13 @@ h2,h3{font-family:'Fraunces',serif;letter-spacing:-.01em}
 </div>
 
 <header class="pillar-bar">
+  <button class="pb-burger" id="navBtn" aria-label="Ouvrir la navigation" aria-controls="sidebar" aria-expanded="false" onclick="tiroir()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <div class="pb-brand">
     <img class="pb-brand-logo" src="./assets/logo-mrc-granit.png" alt="MRC du Granit">
     <div class="pb-brand-text">
       <div class="org">Estrie</div>
       <div class="name">Tableau de bord territorial</div>
-      <div class="ver" id="verLabel">v4.25</div>
+      <div class="ver" id="verLabel">v4.26</div>
     </div>
   </div>
   <nav class="pillar-tabs">
@@ -890,7 +960,7 @@ h2,h3{font-family:'Fraunces',serif;letter-spacing:-.01em}
           </svg>
         </div>
         <div class="pt-label">
-          <span class="pt-title">D&#xe9;veloppement &#xe9;conomique</span>
+          <span class="pt-title"><span class="pt-long">D&#xe9;veloppement &#xe9;conomique</span><span class="pt-court">Économie</span></span>
           <span class="pt-sub">Secteurs - Entreprises - Maillages IA</span>
         </div>
       </div>
@@ -903,7 +973,7 @@ h2,h3{font-family:'Fraunces',serif;letter-spacing:-.01em}
           </svg>
         </div>
         <div class="pt-label">
-          <span class="pt-title">Am&#xe9;nagement du territoire</span>
+          <span class="pt-title"><span class="pt-long">Am&#xe9;nagement du territoire</span><span class="pt-court">Aménagement</span></span>
           <span class="pt-sub">Permis - Affectation - Villégiature</span>
         </div>
       </div>
@@ -917,23 +987,33 @@ h2,h3{font-family:'Fraunces',serif;letter-spacing:-.01em}
           </svg>
         </div>
         <div class="pt-label">
-          <span class="pt-title">D&#xe9;veloppement de la sant&#xe9;</span>
+          <span class="pt-title"><span class="pt-long">D&#xe9;veloppement de la sant&#xe9;</span><span class="pt-court">Santé</span></span>
           <span class="pt-sub">D&#xe9;terminants - Gouvernance - Liens SdTP</span>
         </div>
       </div>
     </button>
   </nav>
   <div class="pb-right">
-    <button class="btn" onclick="voirLegende()" title="Pastilles, libellés, secteurs, repères de revenu et sources">Légende</button>
-    <button class="btn" onclick="exportJSON()">Exporter JSON</button>
-    <button class="btn" onclick="document.getElementById('ii').click()">Importer JSON</button>
+    <button class="btn pb-leg" onclick="voirLegende()" title="Pastilles, libellés, secteurs, repères de revenu et sources">Légende</button>
+    <button class="btn pb-rap" onclick="openReportBuilder()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:5px;vertical-align:-2px"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>Rapport</button>
+    <div class="pb-menu">
+      <button class="btn btn-p" id="donBtn" aria-haspopup="true" aria-expanded="false" aria-controls="donMenu" onclick="menuDonnees()">Données<svg class="pb-chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+      <div class="pb-pop" id="donMenu" role="menu" hidden>
+        <button class="pb-it pb-it-m" role="menuitem" onclick="menuDonnees(false);voirLegende()"><b>Légende et repères</b><span>Pastilles, libellés, sources</span></button>
+        <button class="pb-it pb-it-m" role="menuitem" onclick="menuDonnees(false);openReportBuilder()"><b>Rapport</b><span>Aperçu imprimable ou PDF</span></button>
+        <div class="pb-pop-t">Mettre à jour</div>
+        <button class="pb-it btn-xl-it" role="menuitem" onclick="menuDonnees(false);openXlImport()"><b>Mise à jour par chiffrier Excel</b><span>Glisser le chiffrier, vérifier, publier</span></button>
+        <button class="pb-it" role="menuitem" id="adminBtn" onclick="menuDonnees(false);openAdmin()"><b>Modifier les donn&#xe9;es</b><span>Saisie directe, protégée par mot de passe</span></button>
+        <div class="pb-pop-t">Fichier de données</div>
+        <button class="pb-it" role="menuitem" onclick="menuDonnees(false);exportJSON()"><b>Exporter data.json</b><span>Copie de toutes les données affichées</span></button>
+        <button class="pb-it" role="menuitem" onclick="menuDonnees(false);document.getElementById('ii').click()"><b>Importer data.json</b><span>Remplacer les données par un fichier</span></button>
+      </div>
+    </div>
     <input type="file" id="ii" accept=".json" style="display:none" onchange="importJSON(event)">
-    <button class="btn btn-xl" onclick="openXlImport()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:5px;vertical-align:-2px"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>Mise à jour Excel</button>
-    <button class="btn" onclick="openReportBuilder()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:5px;vertical-align:-2px"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>Rapport</button>
-    <button class="btn btn-p" id="adminBtn" onclick="openAdmin()">Modifier les donn&#xe9;es</button>
   </div>
 </header>
 
+<div class="nav-bd" id="navBd" onclick="tiroir(false)"></div>
 <div class="app">
   <nav class="sidebar" id="sidebar">
     <div class="sb-context" id="sbCtx">D&eacute;veloppement &eacute;conomique</div>
@@ -1383,11 +1463,11 @@ h2,h3{font-family:'Fraunces',serif;letter-spacing:-.01em}
           </dl>
           <div class="lgd-h">État d'une fiche du répertoire local</div>
           <dl class="lgd-dl">
-            <dt><span class="co-status-tag st-actif">✅ Actif</span></dt><dd>Entreprise en activité.</dd>
-            <dt><span class="co-status-tag st-reprise">🔄 Reprise</span></dt><dd>Entreprise reprise ou relancée par de nouveaux propriétaires.</dd>
-            <dt><span class="co-status-tag st-nouveau">🆕 Nouveau</span></dt><dd>Entreprise récemment établie.</dd>
-            <dt><span class="co-status-tag st-expansion">📈 Expansion</span></dt><dd>Projet d'agrandissement ou d'investissement documenté.</dd>
-            <dt><span class="co-status-tag st-a_completer">📝 À compléter</span></dt><dd>Effectif non confirmé; la fiche est exclue des totaux d'emplois.</dd>
+            <dt><span class="co-status-tag st-actif">Actif</span></dt><dd>Entreprise en activité.</dd>
+            <dt><span class="co-status-tag st-reprise">Reprise</span></dt><dd>Entreprise reprise ou relancée par de nouveaux propriétaires.</dd>
+            <dt><span class="co-status-tag st-nouveau">Nouveau</span></dt><dd>Entreprise récemment établie.</dd>
+            <dt><span class="co-status-tag st-expansion">Expansion</span></dt><dd>Projet d'agrandissement ou d'investissement documenté.</dd>
+            <dt><span class="co-status-tag st-a_completer">À compléter</span></dt><dd>Effectif non confirmé; la fiche est exclue des totaux d'emplois.</dd>
           </dl>
         </div>
 
@@ -1576,8 +1656,8 @@ function reconcileDemographie(){
   }catch(e){}
 }
 function saveLs(){try{localStorage.setItem('mrcg7',JSON.stringify(D));}catch(e){}}
-function exportJSON(){var b=new Blob([JSON.stringify(D,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='data.json';a.click();toast('💾 data.json exporté');}
-function importJSON(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){try{var j=GranitSecurite.validerImport(ev.target.result);D=j;if(typeof D.meta.password==='string'){GranitSecurite.migrer(D.meta).then(function(){saveLs();}).catch(function(){});}reconcileDemographie();saveLs();allMLPairs=getMLSuggestions();renderAll();toast('✅ Importé - '+D.meta.quarter);}catch(err){alert('Import refusé. '+(err&&err.message?err.message:'JSON invalide.'));}};r.readAsText(f);e.target.value='';}
+function exportJSON(){var b=new Blob([JSON.stringify(D,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='data.json';a.click();toast('data.json exporté');}
+function importJSON(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){try{var j=GranitSecurite.validerImport(ev.target.result);D=j;if(typeof D.meta.password==='string'){GranitSecurite.migrer(D.meta).then(function(){saveLs();}).catch(function(){});}reconcileDemographie();saveLs();allMLPairs=getMLSuggestions();renderAll();toast('Importé - '+D.meta.quarter);}catch(err){alert('Import refusé. '+(err&&err.message?err.message:'JSON invalide.'));}};r.readAsText(f);e.target.value='';}
 
 // ─── PILLAR SWITCH ───
 function switchPillar(p,btn){
@@ -1689,7 +1769,7 @@ function renderAll(){
     var majTxt=majDate(D.meta.updatedDate);
     document.getElementById('sbQ').textContent=majTxt||D.meta.quarter||'-';
     document.getElementById('sbBy').textContent=D.meta.quarter?'Chiffrier de la MRC : '+D.meta.quarter:(D.meta.updatedBy||'');
-    document.getElementById('verLabel').textContent='v4.25';
+    document.getElementById('verLabel').textContent='v4.26';
     var ovq=document.getElementById('ovQuarter'); if(ovq)ovq.textContent='Portrait économique du territoire - MRC du Granit'+(majTxt?', mis à jour le '+majTxt:'');
   }
   allMLPairs=getMLSuggestions();
@@ -1861,7 +1941,7 @@ function openSectorPanel(sid){
   document.getElementById('spTitle').textContent=sec.name;
   document.getElementById('spMeta').textContent=sec.jobs.toLocaleString('fr-CA')+' emplois estimés - '+cos.length+' entreprise'+(cos.length!==1?'s':'')+' répertoriée'+(cos.length!==1?'s':'');
   var stM={actif:'st-actif',reprise:'st-reprise',nouveau:'st-nouveau',expansion:'st-expansion',a_completer:'st-a_completer'};
-  var stL={actif:'✅ Actif',reprise:'🔄 Reprise',nouveau:'🆕 Nouveau',expansion:'📈 Expansion',a_completer:'📝 À compléter'};
+  var stL={actif:'Actif',reprise:'Reprise',nouveau:'Nouveau',expansion:'Expansion',a_completer:'À compléter'};
   var html='';
   if(!cos.length){html='<div style="text-align:center;color:var(--muted);padding:40px;font-size:14.5px">Aucune entreprise répertoriée.</div>';}
   else{
@@ -1869,7 +1949,7 @@ function openSectorPanel(sid){
     html+=cos.map(function(c){
       return '<div class="co-item"><div class="co-item-head"><div class="co-item-name">'+c.name+'</div>'+
         '<span class="co-jobs-badge">'+c.jobs.toLocaleString('fr-CA')+' emp.</span></div>'+
-        '<div class="co-muni">📍 '+c.muni+'</div><div class="co-desc-p">'+c.desc+'</div>'+
+        '<div class="co-muni"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> '+c.muni+'</div><div class="co-desc-p">'+c.desc+'</div>'+
         '<span class="co-status-tag '+(stM[c.status]||'st-actif')+'">'+stL[c.status]+'</span></div>';
     }).join('');
   }
@@ -1909,10 +1989,10 @@ function filterCo(){
     '<span>·</span><span>Total emplois : <strong>'+tj.toLocaleString('fr-CA')+'</strong></span>'+
     '<span style="margin-left:auto;font-size:13px;color:var(--g600)">Répertoire partiel - à enrichir</span>';
   var stM={actif:'st-actif',reprise:'st-reprise',nouveau:'st-nouveau',expansion:'st-expansion',a_completer:'st-a_completer',tourisme:'st-tourisme'};
-  var stL={actif:'✅ Actif',reprise:'🔄 Reprise',nouveau:'🆕 Nouveau',expansion:'📈 Expansion',a_completer:'📝 À compléter',tourisme:'🧭 Membre tourisme'};
+  var stL={actif:'Actif',reprise:'Reprise',nouveau:'Nouveau',expansion:'Expansion',a_completer:'À compléter',tourisme:'Membre tourisme'};
   document.getElementById('coBody').innerHTML=list.map(function(c){
     return '<tr><td><div style="font-weight:600">'+c.name+'</div><div style="font-size:13px;color:var(--muted);margin-top:2px;line-height:1.3">'+c.desc+'</div>'+(window.GranitCroise?GranitCroise.ligneRepertoire(c):'')+'</td>'+
-      '<td><div style="font-size:13px">📍 '+c.muni+'</div></td>'+
+      '<td><div style="font-size:13px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> '+c.muni+'</div></td>'+
       '<td><div style="font-size:13px">'+c.sector+'</div></td>'+
       '<td style="text-align:right"><div class="co-jobs-cell">'+(c.status==='a_completer'||c.status==='tourisme'?'—':c.jobs.toLocaleString('fr-CA'))+'</div></td>'+
       '<td><span class="co-status-tag '+(stM[c.status]||'st-actif')+'">'+(stL[c.status]||c.status)+'</span></td></tr>';
@@ -1925,7 +2005,7 @@ function coGo(d){coPage+=d;filterCo();var t=document.getElementById('coTotal');i
 
 // ─── TOURISME ───
 var TR_GC={'Où dormir':'#0e7490','Où manger':'#d97706','Quoi faire':'#668e3c','Autres commerces et services':'#7c3aed','Municipalité':'#374151'};
-function trIcon(g){return g==='Où dormir'?'🛏️':g==='Où manger'?'🍽️':g==='Quoi faire'?'🎿':g==='Municipalité'?'🏛️':'🛍️';}
+function trIcon(g){return g==='Où dormir'?'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V6"/><path d="M3 14h18v4"/><path d="M21 14v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="1.5"/></svg>':g==='Où manger'?'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v7a2 2 0 0 0 4 0V3"/><path d="M8 12v9"/><path d="M17 3c-2 2-3 4-3 7h3v11"/></svg>':g==='Quoi faire'?'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6-11 4 6 2-3 6 8z"/></svg>':g==='Municipalité'?'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M4 10h16"/><path d="M12 3l8 7H4z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg>':'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>';}
 function trGabbr(g){return g==='Autres commerces et services'?'Commerces & services':g;}
 function trShort(g){return g==='Où dormir'?'Hébergement':g==='Où manger'?'Restauration':g==='Quoi faire'?'Activités':g==='Municipalité'?'Municipalité':'Commerces';}
 
@@ -1981,7 +2061,7 @@ function renderTrMuniAcc(){
     return '<div class="tr-macc" id="tracc-'+i+'">'+
       '<div class="tr-macc-head" onclick="toggleTrAcc('+i+')">'+
         '<div class="tr-macc-rank">'+(i+1)+'</div>'+
-        '<div class="tr-macc-nm">📍 '+pm.muni+'</div>'+
+        '<div class="tr-macc-nm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> '+pm.muni+'</div>'+
         '<div class="tr-macc-bars">'+bars+'</div>'+
         '<div class="tr-macc-tags">'+tags+'</div>'+
         '<div class="tr-macc-count">'+pm.count+' ent.</div>'+
@@ -2000,9 +2080,9 @@ function trBizList(muni){
   return list.map(function(m){
     var col=TR_GC[m.grande]||'#64748b';
     var meta=[];
-    if(m.responsable)meta.push('👤 '+m.responsable);
-    if(m.tel)meta.push('📞 '+m.tel);
-    if(m.courriel)meta.push('<a href="mailto:'+m.courriel+'">✉️ '+m.courriel+'</a>');
+    if(m.responsable)meta.push(''+m.responsable);
+    if(m.tel)meta.push(''+m.tel);
+    if(m.courriel)meta.push('<a href="mailto:'+m.courriel+'">'+m.courriel+'</a>');
     return '<div class="tr-biz">'+
       '<div class="tr-biz-ic" style="background:'+col+'18">'+trIcon(m.grande)+'</div>'+
       '<div class="tr-biz-main"><div class="tr-biz-nm">'+m.nom+'</div>'+
@@ -2022,7 +2102,7 @@ function renderTrPartners(){
   if(!hors.length){document.getElementById('trPartners').style.display='none';return;}
   document.getElementById('trPartners').style.display='';
   document.getElementById('trPartners').innerHTML=
-    '<h4>🤝 Partenaires limitrophes (hors MRC du Granit) - '+hors.length+'</h4>'+
+    '<h4>Partenaires limitrophes (hors MRC du Granit) - '+hors.length+'</h4>'+
     '<div class="tr-partner-chips">'+hors.sort(function(a,b){return a.nom.localeCompare(b.nom,'fr');}).map(function(m){
       return '<span class="tr-pchip">'+m.nom+(m.muni?' - '+m.muni:'')+'</span>';
     }).join('')+'</div>';
@@ -2048,7 +2128,7 @@ function filterTr(){
     var col=TR_GC[m.grande]||'#64748b';
     var contact=m.courriel?'<a href="mailto:'+m.courriel+'" style="color:#0e7490;text-decoration:none;font-size:13px">'+m.courriel+'</a>':(m.tel?'<span style="font-size:13px">'+m.tel+'</span>':'<span style="font-size:13px;color:var(--muted2)">—</span>');
     return '<tr><td><div style="font-weight:600">'+m.nom+'</div>'+(m.responsable?'<div style="font-size:13px;color:var(--muted);margin-top:2px">'+m.responsable+'</div>':'')+'</td>'+
-      '<td><div style="font-size:13px">📍 '+(m.muni||'—')+(m.horsMRC?' <span style="color:var(--muted2)">(hors MRC)</span>':'')+'</div></td>'+
+      '<td><div style="font-size:13px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> '+(m.muni||'—')+(m.horsMRC?' <span style="color:var(--muted2)">(hors MRC)</span>':'')+'</div></td>'+
       '<td><div style="font-size:13px">'+(m.categorie||'—')+'</div></td>'+
       '<td><span class="tr-gsec" style="background:'+col+'18;color:'+col+'">'+trShort(m.grande)+'</span>'+(m.sous&&m.sous!=='—'?'<div style="font-size:12.5px;color:var(--muted);margin-top:3px">'+m.sous+'</div>':'')+'</td>'+
       '<td>'+contact+'</td></tr>';
@@ -2163,7 +2243,7 @@ function renderLgAttente(){
   var sig=(T.signaux||[]).map(function(x){
     return '<li><span class="at-per">'+x.periode+'</span><span>'+x.texte+(x.source?'<span class="at-so">'+x.source+'</span>':'')+'</span></li>';
   }).join('');
-  el.innerHTML='<div class="ct">👶 Accès aux services de garde - enfants en attente d\'une place</div>'+
+  el.innerHTML='<div class="ct"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg> Accès aux services de garde - enfants en attente d\'une place</div>'+
     '<div class="lg-metric" style="gap:26px;margin-bottom:12px">'+html+'</div>'+
     (T.constat?'<div class="rv-p">'+T.constat+'</div>':'')+
     (sig?'<div class="lg-sub" style="padding-top:2px">Le manque de places dans le Granit selon les sources</div><ul class="at-list">'+sig+'</ul>':'')+
@@ -2181,17 +2261,17 @@ function renderLgMuniAcc(){
     var rec=lgMuniRec(name)||{};
     var lg=rec.logements||null, gd=rec.garderies||null;
     var logT=lg?lg.total:null, plT=gd?gd.placesTotal:null;
-    var headTags='<span class="tr-mtag" style="background:#b4530922;color:#b45309">🏠 '+lgFmt(logT)+'</span>'+
-      '<span class="tr-mtag" style="background:#0e749022;color:#0e7490">👶 '+lgFmt(plT)+'</span>';
+    var headTags='<span class="tr-mtag" style="background:#b4530922;color:#b45309"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5L12 3l9 6.5"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg> '+lgFmt(logT)+'</span>'+
+      '<span class="tr-mtag" style="background:#0e749022;color:#0e7490"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg> '+lgFmt(plT)+'</span>';
     var body=
-      '<div class="lg-sub">🏠 Logements '+lgRelTag(lg)+(lg&&lg.source?' <span style="font-weight:500;color:var(--muted2)">'+lg.source+'</span>':'')+'</div>'+
+      '<div class="lg-sub"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5L12 3l9 6.5"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg> Logements '+lgRelTag(lg)+(lg&&lg.source?' <span style="font-weight:500;color:var(--muted2)">'+lg.source+'</span>':'')+'</div>'+
       '<div class="lg-metric">'+
         lgMetricBlock(lg,'total','Parc total')+
         lgMetricBlock(lg,'locatifs','Locatifs')+
         lgMetricBlock(lg,'sociaux','Sociaux / abordables')+
         lgMetricBlock(lg,'coop','Coopératifs / OSBL')+
       '</div>'+
-      '<div class="lg-sub" style="margin-top:6px">👶 Services de garde '+lgRelTag(gd)+(gd&&gd.source?' <span style="font-weight:500;color:var(--muted2)">'+gd.source+'</span>':'')+'</div>'+
+      '<div class="lg-sub" style="margin-top:6px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg> Services de garde '+lgRelTag(gd)+(gd&&gd.source?' <span style="font-weight:500;color:var(--muted2)">'+gd.source+'</span>':'')+'</div>'+
       '<div class="lg-metric">'+
         lgMetricBlock(gd,'cpe','Installations CPE')+
         lgMetricBlock(gd,'garderies','Garderies')+
@@ -2203,7 +2283,7 @@ function renderLgMuniAcc(){
     return '<div class="tr-macc lg-macc" id="lgacc-'+i+'">'+
       '<div class="tr-macc-head" onclick="toggleLgAcc('+i+')">'+
         '<div class="lg-macc-rank">'+(i+1)+'</div>'+
-        '<div class="tr-macc-nm">📍 '+name+'</div>'+
+        '<div class="tr-macc-nm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> '+name+'</div>'+
         '<div class="tr-macc-bars"></div>'+
         '<div class="tr-macc-tags">'+headTags+'</div>'+
         '<div class="tr-macc-count">'+((lg&&lg.real)||(gd&&gd.real)?'<span class="prov prov-reel">Réel</span>':'<span class="prov prov-todo">À compléter</span>')+'</div>'+
@@ -2293,7 +2373,7 @@ function renderMLSuggestions(){
 
 function renderCollabGrid(filter){
   var list=(D.collaborations||[]).filter(function(c){return c.type!=='methodologie'&&(filter==='all'||c.type===filter);});
-  var tM={confirmee:'✅ Confirmée',possible:'💡 Possible',innovante:'🚀 Innovante'};
+  var tM={confirmee:'Confirmée',possible:'Possible',innovante:'Innovante'};
   function sc(s){return s>=85?'#004159':s>=70?'#d97706':'#7c3aed';}
   document.getElementById('collabGrid').innerHTML=list.map(function(c){
     var si=c.inference_score;
@@ -2521,7 +2601,7 @@ function renderMuniGrid(filter){
         '<div><div class="mu-sv" style="color:var(--g700)">'+coCount+'</div><div class="mu-sl">entreprises</div></div></div>'+
       dem+
       (m.isMrc?mrcLgMini():muniLgMini(m.name))+
-      '<div class="mu-ro">📍 '+m.role+'</div>'+
+      '<div class="mu-ro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> '+m.role+'</div>'+
       '<div class="mu-no">'+m.note+'</div></div>';
   }).join('');
 }
@@ -2532,8 +2612,8 @@ function muniLgMini(name){
   var hasLg=lg&&lgHas(lg.total), hasGd=gd&&lgHas(gd.placesTotal);
   if(!hasLg&&!hasGd)return '';
   return '<div class="mu-lg">'+
-    (hasLg?'<div class="mu-lg-b">🏠 '+lgFmt(lg.total)+' <span>logements</span></div>':'')+
-    (hasGd?'<div class="mu-lg-b">👶 '+lgFmt(gd.placesTotal)+' <span>places de garde</span></div>':'')+
+    (hasLg?'<div class="mu-lg-b"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5L12 3l9 6.5"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg> '+lgFmt(lg.total)+' <span>logements</span></div>':'')+
+    (hasGd?'<div class="mu-lg-b"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg> '+lgFmt(gd.placesTotal)+' <span>places de garde</span></div>':'')+
   '</div>';
 }
 function mrcLgMini(){
@@ -2541,8 +2621,8 @@ function mrcLgMini(){
   var hasLg=lgHas(a.logementsTotal), hasGd=lgHas(a.placesGardeTotal);
   if(!hasLg&&!hasGd)return '';
   return '<div class="mu-lg">'+
-    (hasLg?'<div class="mu-lg-b">🏠 '+lgFmt(a.logementsTotal)+' <span>logements</span></div>':'')+
-    (hasGd?'<div class="mu-lg-b">👶 '+lgFmt(a.placesGardeTotal)+' <span>places de garde</span></div>':'')+
+    (hasLg?'<div class="mu-lg-b"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5L12 3l9 6.5"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg> '+lgFmt(a.logementsTotal)+' <span>logements</span></div>':'')+
+    (hasGd?'<div class="mu-lg-b"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg> '+lgFmt(a.placesGardeTotal)+' <span>places de garde</span></div>':'')+
   '</div>';
 }
 // Panneau logements & services de garde du portrait de la MRC (agrégats territoriaux).
@@ -2551,10 +2631,10 @@ function mrcLgPanel(){
   if(!lgHas(a.logementsTotal)&&!lgHas(a.placesGardeTotal))return '';
   var inst=lgHas(a.placesGardeTotal)&&lgHas(a.placesMilieuFamilial)?{v:a.placesGardeTotal-a.placesMilieuFamilial}:{v:null};
   return '<div class="dm-panel" style="margin-top:14px"><div class="ct">Logements &amp; services de garde</div>'+
-    '<div class="lg-sub">🏠 Logements <span style="font-weight:500;color:var(--muted2)">agrégats du territoire, réels et estimés selon la municipalité</span></div><div class="lg-metric">'+
+    '<div class="lg-sub"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5L12 3l9 6.5"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg> Logements <span style="font-weight:500;color:var(--muted2)">agrégats du territoire, réels et estimés selon la municipalité</span></div><div class="lg-metric">'+
     lgMetricBlock(a,'logementsTotal','Parc total')+lgMetricBlock(a,'menagesLocataires','Ménages locataires')+
     lgMetricBlock(a,'logementsSociaux','Sociaux / abordables')+lgMetricBlock(a,'tauxInoccupation','Taux d\'inoccupation')+'</div>'+
-    '<div class="lg-sub" style="margin-top:6px">👶 Services de garde</div><div class="lg-metric">'+
+    '<div class="lg-sub" style="margin-top:6px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg> Services de garde</div><div class="lg-metric">'+
     lgMetricBlock(a,'garderiesInstallations','Installations (CPE + garderies)')+lgMetricBlock(inst,'v','Places en installation')+
     lgMetricBlock(a,'placesMilieuFamilial','Milieu familial (RSG)')+lgMetricBlock(a,'placesGardeTotal','Places totales')+
     lgMetricBlock(a,'enfantsEnAttente','Enfants en attente')+'</div></div>';
@@ -2703,10 +2783,10 @@ function muniLgPanel(name){
   var hasLg=lg&&(lgHas(lg.total)||lgHas(lg.sociaux)), hasGd=gd&&(lgHas(gd.placesTotal)||lgHas(gd.cpe));
   if(!hasLg&&!hasGd)return '';
   var block='';
-  if(hasLg)block+='<div class="lg-sub">🏠 Logements '+lgRelTag(lg)+'</div><div class="lg-metric">'+
+  if(hasLg)block+='<div class="lg-sub"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5L12 3l9 6.5"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg> Logements '+lgRelTag(lg)+'</div><div class="lg-metric">'+
     lgMetricBlock(lg,'total','Parc total')+lgMetricBlock(lg,'locatifs','Locatifs')+
     lgMetricBlock(lg,'sociaux','Sociaux / abordables')+lgMetricBlock(lg,'coop','Coop / OSBL')+'</div>';
-  if(hasGd)block+='<div class="lg-sub" style="margin-top:6px">👶 Services de garde '+lgRelTag(gd)+'</div><div class="lg-metric">'+
+  if(hasGd)block+='<div class="lg-sub" style="margin-top:6px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg> Services de garde '+lgRelTag(gd)+'</div><div class="lg-metric">'+
     lgMetricBlock(gd,'cpe','CPE')+lgMetricBlock(gd,'garderies','Garderies')+
     lgMetricBlock(gd,'milieuFamilial','Milieu familial')+lgMetricBlock(gd,'placesTotal','Places totales')+'</div>';
   return '<div class="dm-panel" style="margin-top:14px"><div class="ct">Logements &amp; services de garde</div>'+block+'</div>';
@@ -2763,6 +2843,44 @@ function openDemoModal(code){
 }
 function closeDemoModal(){document.getElementById('demoModal').classList.remove('open');document.body.style.overflow='';}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDemoModal();});
+// ─── UX-UI v4.26 : menu Données, tiroir de navigation, accès clavier ───
+function menuDonnees(o){
+  var m=document.getElementById('donMenu'),b=document.getElementById('donBtn');if(!m||!b)return;
+  var ouvrir=(typeof o==='boolean')?o:m.hidden;
+  m.hidden=!ouvrir;b.setAttribute('aria-expanded',String(ouvrir));
+  if(ouvrir){var p=m.querySelector('.pb-it:not(.pb-it-m)');if(window.matchMedia('(max-width:900px)').matches)p=m.querySelector('.pb-it');if(p)p.focus();}
+}
+function tiroir(o){
+  var ouvrir=(typeof o==='boolean')?o:!document.body.classList.contains('nav-on');
+  document.body.classList.toggle('nav-on',ouvrir);
+  var b=document.getElementById('navBtn');if(b)b.setAttribute('aria-expanded',String(ouvrir));
+}
+document.addEventListener('click',function(e){
+  var m=document.getElementById('donMenu');
+  if(m&&!m.hidden&&!e.target.closest('.pb-menu'))menuDonnees(false);
+  if(document.body.classList.contains('nav-on')&&e.target.closest('#sidebar .ni'))tiroir(false);
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){var m=document.getElementById('donMenu');if(m&&!m.hidden){menuDonnees(false);document.getElementById('donBtn').focus();}tiroir(false);return;}
+  if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.getAttribute&&e.target.getAttribute('data-clav')==='1'){e.preventDefault();e.target.click();}
+});
+// Les fiches et blocs cliquables bâtis en <div onclick> deviennent atteignables au clavier.
+(function(){
+  var SEL='div[onclick],li[onclick],tr[onclick],span[onclick],article[onclick]';
+  function marquer(r){
+    if(!r||!r.querySelectorAll)return;
+    r.querySelectorAll(SEL).forEach(function(el){
+      if(el.hasAttribute('data-clav')||el.classList.contains('ov')||el.classList.contains('demo-modal')||el.classList.contains('panel-backdrop')||el.classList.contains('nav-bd'))return;
+      el.setAttribute('data-clav','1');
+      if(!el.hasAttribute('tabindex'))el.setAttribute('tabindex','0');
+      if(!el.hasAttribute('role'))el.setAttribute('role','button');
+    });
+  }
+  function go(){marquer(document.body);
+    new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)marquer(n.parentNode||n);});});}).observe(document.body,{childList:true,subtree:true});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+
 
 // ═══════════════ RAPPORTS PDF - GABARIT MRC ═══════════════
 var REPORT_SECTIONS=[
@@ -3430,7 +3548,7 @@ function renderGovView(){
   document.getElementById('govGrid').innerHTML=(D.sante.leviers||[]).map(function(lv){
     return '<div class="lev-card"><div class="lev-head">'+
       '<div class="lev-emoji">'+(lv.emoji||'')+'</div>'+
-      '<div><div class="lev-nm">'+lv.name+'</div><div class="lev-scope">📍 '+lv.scope+'</div></div></div>'+
+      '<div><div class="lev-nm">'+lv.name+'</div><div class="lev-scope"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> '+lv.scope+'</div></div></div>'+
       '<div class="lev-desc">'+lv.desc+'</div>'+
       '<div class="lev-dets">'+lv.determinants.map(function(did){return'<span class="lev-det-pill">'+(dn[did]||did)+'</span>';}).join('')+'</div></div>';
   }).join('');
@@ -3446,7 +3564,7 @@ function renderLinksView(){
       '<span class="link-strength str-'+(lk.strength==='Fort'?'fort':'moyen')+'">'+lk.strength+'</span>'+
       '<div class="link-from '+pillarClass(lk.pillar)+'">'+lk.pillar+'<br><strong>'+lk.from+'</strong></div>'+
       '<div class="link-arrow">↓</div>'+
-      '<div class="link-to">'+(det?'🎯 '+det.name:'Déterminant')+'</div>'+
+      '<div class="link-to">'+(det?''+det.name:'Déterminant')+'</div>'+
       '<div class="link-desc">'+lk.desc+'</div></div>';
   }).join('');
 }
@@ -3504,8 +3622,8 @@ function closeAdmin(){document.getElementById('adminOv').classList.remove('open'
 function bgClick(e,id){if(e.target===document.getElementById(id)){if(id==='adminOv')closeAdmin();}}
 
 function showPW(){
-  document.getElementById('mTitle').textContent='🔒 Accès sécurisé';
-  document.getElementById('mBody').innerHTML='<div class="pw"><div style="font-size:42px;margin-bottom:11px">🔐</div><h3>Zone protégée</h3><p>Entrez le mot de passe pour modifier les données du tableau de bord.</p>'+
+  document.getElementById('mTitle').textContent='Accès sécurisé';
+  document.getElementById('mBody').innerHTML='<div class="pw"><h3>Zone protégée</h3><p>Entrez le mot de passe pour modifier les données du tableau de bord.</p>'+
     '<input type="password" id="pwIn" placeholder="Mot de passe…" onkeydown="if(event.key===\'Enter\')checkPW()">'+
     '<div id="pwErr" class="pw-err"></div>'+
     '<button class="btn btn-p" style="margin-top:11px;width:240px" onclick="checkPW()">Connexion →</button></div>';
@@ -3529,29 +3647,29 @@ function checkPW(){
 }
 
 function showForm(){
-  document.getElementById('mTitle').textContent='✏️ Mise à jour - '+(D.meta.quarter||'');
-  var s='<div class="fs"><div class="fs-t">📅 Informations générales</div>'+
+  document.getElementById('mTitle').textContent='Mise à jour - '+(D.meta.quarter||'');
+  var s='<div class="fs"><div class="fs-t">Informations générales</div>'+
     '<div class="fgrid">'+
       '<div class="fg"><label>Trimestre</label><input id="f_q" value="'+(D.meta.quarter||'')+'"></div>'+
       '<div class="fg"><label>Mis à jour par</label><input id="f_by" value="'+(D.meta.updatedBy||'')+'"></div>'+
     '</div></div>';
-  s+='<div class="fs"><div class="fs-t">📊 KPI - Indicateurs clés</div>'+
+  s+='<div class="fs"><div class="fs-t">KPI - Indicateurs clés</div>'+
     (D.kpis||[]).map(function(k,i){return'<div style="display:grid;grid-template-columns:2fr 1fr 1.3fr 70px;gap:5px;padding:8px 10px;background:var(--bg);border:1px solid var(--border);border-radius:8px;margin-bottom:5px;align-items:center">'+
       '<div style="font-size:14px;font-weight:700">'+k.label+'</div>'+
       '<div class="fg"><input id="f_kv'+i+'" value="'+k.value+'"></div>'+
       '<div class="fg"><input id="f_kd'+i+'" value="'+k.delta+'"></div>'+
       '<div class="fg"><select id="f_kt'+i+'"><option value="up" '+(k.trend==='up'?'selected':'')+'>↑</option><option value="down" '+(k.trend==='down'?'selected':'')+'>↓</option><option value="flat" '+(k.trend==='flat'?'selected':'')+'>→</option></select></div></div>';}).join('')+'</div>';
-  s+='<div class="fs"><div class="fs-t">🏭 Emplois par secteur</div>'+
+  s+='<div class="fs"><div class="fs-t">Emplois par secteur</div>'+
     (D.sectors||[]).map(function(sec,i){return'<div class="sr"><div class="sn">'+sec.icon+' '+sec.name+'</div>'+
       '<input id="f_sj'+i+'" type="number" value="'+sec.jobs+'" min="0" step="10">'+
       '<input id="f_st'+i+'" value="'+sec.trend+'">'+
       '<select id="f_sd'+i+'"><option value="up" '+(sec.dir==='up'?'selected':'')+'>↑</option><option value="down" '+(sec.dir==='down'?'selected':'')+'>↓</option></select></div>';}).join('')+'</div>';
-  s+='<div class="fs"><div class="fs-t">🏢 Emplois des entreprises</div>'+
+  s+='<div class="fs"><div class="fs-t">Emplois des entreprises</div>'+
     (D.companies||[]).map(function(c,i){return'<div style="display:grid;grid-template-columns:1fr 75px 95px;gap:5px;padding:7px 10px;background:var(--bg);border:1px solid var(--border);border-radius:8px;margin-bottom:4px;align-items:center">'+
       '<div><div style="font-size:14px;font-weight:700">'+c.name+'</div><div style="font-size:12px;color:var(--muted)">'+c.muni+'</div></div>'+
       '<div class="fg"><input id="f_cj'+i+'" type="number" value="'+c.jobs+'" min="0"></div>'+
-      '<div class="fg"><select id="f_cs'+i+'"><option value="actif" '+(c.status==='actif'?'selected':'')+'>✅ Actif</option><option value="reprise" '+(c.status==='reprise'?'selected':'')+'>🔄 Reprise</option><option value="nouveau" '+(c.status==='nouveau'?'selected':'')+'>🆕 Nouveau</option><option value="expansion" '+(c.status==='expansion'?'selected':'')+'>📈 Expansion</option><option value="a_completer" '+(c.status==='a_completer'?'selected':'')+'>📝 À compléter</option></select></div></div>';}).join('')+'</div>';
-  s+='<div class="fs"><div class="fs-t">📈 Historique annuel</div>'+
+      '<div class="fg"><select id="f_cs'+i+'"><option value="actif" '+(c.status==='actif'?'selected':'')+'>Actif</option><option value="reprise" '+(c.status==='reprise'?'selected':'')+'>Reprise</option><option value="nouveau" '+(c.status==='nouveau'?'selected':'')+'>Nouveau</option><option value="expansion" '+(c.status==='expansion'?'selected':'')+'>Expansion</option><option value="a_completer" '+(c.status==='a_completer'?'selected':'')+'>À compléter</option></select></div></div>';}).join('')+'</div>';
+  s+='<div class="fs"><div class="fs-t">Historique annuel</div>'+
     '<div class="fgrid">'+
       '<div class="fg"><label>Années (virgule)</label><input id="f_years" value="'+(D.trends.years||[]).join(',')+'"></div>'+
       '<div class="fg"><label>Emplois totaux</label><input id="f_jobs" value="'+(D.trends.totalJobs||[]).join(',')+'"></div>'+
@@ -3559,7 +3677,7 @@ function showForm(){
       '<div class="fg"><label>Permis bâtir (M$)</label><input id="f_permits" value="'+(D.trends.permitsMk||[]).join(',')+'"></div>'+
     '</div></div>';
   var gh=(typeof ghConf==='function')?ghConf():{};
-  s+='<div class="fs"><div class="fs-t">🚀 Publication automatique sur GitHub (importation Excel)</div>'+
+  s+='<div class="fs"><div class="fs-t">Publication automatique sur GitHub (importation Excel)</div>'+
     '<div style="font-size:13.5px;color:var(--muted);line-height:1.6;margin-bottom:9px">Permet de publier data.json directement depuis la plateforme après une importation Excel. Le jeton reste dans ce navigateur uniquement (jamais dans data.json). Créez un jeton d\'accès personnel « fine-grained » limité à ce dépôt avec la permission <b>Contents : Read and write</b>.</div>'+
     '<div class="fgrid">'+
       '<div class="fg"><label>Propriétaire GitHub (compte ou organisation)</label><input id="f_gho" value="'+(gh.owner||'')+'"></div>'+
@@ -3568,14 +3686,14 @@ function showForm(){
       '<div class="fg"><label>Chemin du fichier</label><input id="f_ghp" value="'+(gh.path||'data.json')+'"></div>'+
       '<div class="fg" style="grid-column:1/3"><label>Jeton d\'accès (laisser vide pour conserver le jeton actuel'+(gh.token?' - un jeton est enregistré':' - aucun jeton')+')</label><input type="password" id="f_ght" placeholder="github_pat_…"></div>'+
     '</div></div>';
-  s+='<div class="fs"><div class="fs-t">🔐 Changer le mot de passe</div>'+
+  s+='<div class="fs"><div class="fs-t">Changer le mot de passe</div>'+
     '<div class="fgrid"><div class="fg"><label>Actuel</label><input type="password" id="f_pwold"></div>'+
     '<div class="fg"><label>Nouveau (10 caractères au minimum)</label><input type="password" id="f_pwnew"></div></div></div>';
   document.getElementById('mBody').innerHTML=s;
   document.getElementById('mFoot').innerHTML=
-    '<button class="btn" onclick="unlocked=false;closeAdmin()">🔒 Verrouiller</button>'+
+    '<button class="btn" onclick="unlocked=false;closeAdmin()">Verrouiller</button>'+
     '<button class="btn" onclick="closeAdmin()">Annuler</button>'+
-    '<button class="btn btn-p" onclick="saveForm()">✅ Enregistrer &amp; recalculer</button>';
+    '<button class="btn btn-p" onclick="saveForm()">Enregistrer &amp; recalculer</button>';
 }
 
 function saveForm(){
@@ -3606,7 +3724,7 @@ function saveFormSuite(){
   }catch(e){}
   try{ if(typeof ghConf==='function'){ var gc=ghConf(); gc.owner=document.getElementById('f_gho').value.trim(); gc.repo=document.getElementById('f_ghr').value.trim(); gc.branch=document.getElementById('f_ghb').value.trim()||'main'; gc.path=document.getElementById('f_ghp').value.trim()||'data.json'; var nt=document.getElementById('f_ght').value.trim(); if(nt)gc.token=nt; ghSave(gc); } }catch(e){}
   saveLs();allMLPairs=getMLSuggestions();renderAll();closeAdmin();
-  toast('✅ Données enregistrées - Maillages recalculés - Exportez data.json pour déployer');
+  toast('Données enregistrées - Maillages recalculés - Exportez data.json pour déployer');
 }
 
 function toast(msg){

@@ -93,7 +93,7 @@
       (r.eta ? ' <span class="rq-pill rq-p-eta">Siège hors territoire</span>' : '') + (r.gestion ? ' <span class="rq-pill rq-p-ges">Société de gestion</span>' : '');
     var act = r.hors ? r.sectLoc : (r.caeLib || r.act);
     return '<div class="co-item"><div class="co-item-head"><div class="co-item-name">' + (nom ? esc(nom) : '<span style="color:var(--muted);font-weight:500">Nom non diffusé (entreprise individuelle)</span>') + '</div>' + emp + '</div>' +
-      '<div class="co-muni">📍 ' + esc(r.muni) + '</div>' +
+      '<div class="co-muni"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> ' + esc(r.muni) + '</div>' +
       (r.desc ? '<div class="co-desc-p">' + esc(r.desc) + '</div>' : '') +
       (act ? '<div class="gx-sm">' + esc(act) + '</div>' : '') +
       (r.hors ? '<div class="gx-reg">Fiche du répertoire local, sans inscription rattachée au Registraire</div>' :

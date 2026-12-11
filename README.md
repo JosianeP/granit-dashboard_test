@@ -1,4 +1,4 @@
-# Tableau de bord territorial - MRC du Granit (v4.20)
+# Tableau de bord territorial - MRC du Granit (v4.26)
 
 Outil interne de développement territorial à trois piliers (économie, aménagement, santé). Hébergé sur GitHub Pages.
 
@@ -28,6 +28,16 @@ Outil interne de développement territorial à trois piliers (économie, aménag
 | `data/appariement.json` | Liens entre les fiches locales et le Registraire (par NEQ) |
 
 Ces fichiers doivent se trouver dans le même dossier du dépôt.
+
+## Nouveautés de la version 4.26 (ergonomie et interface)
+
+- En-tête sur une seule ligne à toutes les largeurs. « Légende » et « Rapport » restent visibles; les quatre actions de mise à jour (chiffrier Excel, saisie directe, export et import de `data.json`) sont regroupées dans le menu « Données ».
+- Sous 900 px, la navigation latérale devient un tiroir ouvert par le bouton de menu; elle était masquée sans remplacement sur téléphone, ce qui rendait les groupes du pilier Économie inaccessibles. Les trois piliers passent sur une rangée pleine largeur avec des libellés courts (Économie, Aménagement, Santé).
+- Les émojis sont remplacés par des icônes au trait, dans la même famille que celles de la navigation; les statuts d'entreprise prennent une pastille de couleur.
+- Carte : la fiche suit la légende au lieu de laisser un vide au milieu du panneau.
+- Accès au clavier : repère de focus visible partout, et les fiches cliquables (secteurs, municipalités, repères) répondent à Tab, Entrée et Espace.
+- Correction : au survol, le bouton plein perdait son fond et son texte blanc devenait illisible.
+- Aucun ancrage renommé : `#sbnEco`, `eco-companies`, `#view-eco-companies`, `V(id, btn)`, `#adminBtn` et `#ii` sont conservés. `granit-excel.js` et `granit-import.js` ne sont pas touchés.
 
 ## Nouveautés de la version 4.25
 

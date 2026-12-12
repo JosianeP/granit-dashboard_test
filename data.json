@@ -35,33 +35,33 @@
   "kpis": [
     {
       "label": "Population totale",
-      "value": "21 935",
+      "value": "{{population}}",
       "unit": "habitants · Décret 1499-2025",
-      "delta": "ISQ : 21 875 (est. 2025)",
+      "delta": "ISQ : {{population_isq}} (est. 2025)",
       "trend": "flat",
       "src": "valide"
     },
     {
       "label": "Travailleurs 25-64 ans",
-      "value": "7 845",
+      "value": "{{travailleurs}}",
       "unit": "ISQ 2024 (provisoire)",
-      "delta": "77,6 % taux de travailleurs",
+      "delta": "{{taux_travailleurs}} % taux de travailleurs",
       "trend": "up",
       "src": "valide"
     },
     {
       "label": "Revenu d'emploi médian",
-      "value": "50 800 $",
+      "value": "{{revenu_median}} $",
       "unit": "25-64 ans · ISQ 2024",
-      "delta": "-14 % vs Québec (59 200 $)",
+      "delta": "{{ecart_revenu_qc}} % vs Québec ({{revenu_median_qc}} $)",
       "trend": "down",
       "src": "valide"
     },
     {
       "label": "Permis de bâtir",
-      "value": "54,8 M$",
-      "unit": "valeur totale 2024 · ISQ",
-      "delta": "53 200 $ revenu médian ménages",
+      "value": "{{permis}} M$",
+      "unit": "valeur totale {{permis_annee}} · ISQ",
+      "delta": "{{revenu_menages}} $ revenu médian ménages",
       "trend": "flat",
       "src": "valide"
     }
@@ -85,7 +85,7 @@
       "dir": "down",
       "cat": "primaire",
       "icon": "s2",
-      "desc": "Groupe SFR, Fontaine Lumber, ScierieTech, Bernier Bois Franc (Lambton), Groupement forestier Estrie-Frontenac, ProForet Consultants. 249 696 ha de couvert forestier."
+      "desc": "Groupe SFR, Fontaine Lumber, ScierieTech, Bernier Bois Franc (Lambton), Groupement forestier Estrie-Frontenac, ProForet Consultants. {{couvert_forestier}} ha de couvert forestier."
     },
     {
       "id": "s3",
@@ -125,7 +125,7 @@
       "dir": "up",
       "cat": "primaire",
       "icon": "s6",
-      "desc": "Fromagerie La Chaudière (Lac-Mégantic), La Meunerie Milanaise (Milan, leader farine bio canadienne), Coop agricole Lac-Mégantic-Lambton. Production laitière dominante, 145 078 ha de zone agricole."
+      "desc": "Fromagerie La Chaudière (Lac-Mégantic), La Meunerie Milanaise (Milan, leader farine bio canadienne), Coop agricole Lac-Mégantic-Lambton. Production laitière dominante, {{zone_agricole}} ha de zone agricole."
     },
     {
       "id": "s7",
@@ -185,7 +185,7 @@
       "dir": "up",
       "cat": "commerce",
       "icon": "s12",
-      "desc": "Commerces Lac-Mégantic, grandes surfaces, épiceries, commerces de proximité dans les 19 municipalités. SADC Granit, Coup de Pouce, CJE du Granit."
+      "desc": "Commerces Lac-Mégantic, grandes surfaces, épiceries, commerces de proximité dans les {{municipalites}} municipalités. SADC Granit, Coup de Pouce, CJE du Granit."
     },
     {
       "id": "s13",
@@ -195,7 +195,7 @@
       "dir": "up",
       "cat": "manufacturier",
       "icon": "s13",
-      "desc": "Résidentiel, commercial, infrastructure civile. Permis de bâtir : 54,8 M$ (ISQ 2024). Nouveau secteur industriel nord Lac-Mégantic (2025). Pression logement active."
+      "desc": "Résidentiel, commercial, infrastructure civile. Permis de bâtir : {{permis}} M$ (ISQ {{permis_annee}}). Nouveau secteur industriel nord Lac-Mégantic (2025). Pression logement active."
     }
   ],
   "companies": [
@@ -4990,7 +4990,7 @@
         "no": 1,
         "name": "Revenu et distribution du revenu",
         "source": "Développement économique",
-        "indicator": "Revenu d'emploi médian 50 800 $ (ISQ 2024, -14 % vs Québec). DSP Estrie - Faits saillants RLS du Granit, avril 2025 : revenu médian après impôt 35 600 $ (hommes) et 29 600 $ (femmes), sous l'Estrie (37 600 $ / 31 800 $); 54 % de la population occupe un emploi (58,1 % en Estrie); les 4 communautés du RLS (Rivière-Chaudière, Lac-Mégantic, Parc de Frontenac, Monts Mégantic et Gosford) sont en forte défavorisation matérielle.",
+        "indicator": "Revenu d'emploi médian {{revenu_median}} $ (ISQ 2024, {{ecart_revenu_qc}} % vs Québec). DSP Estrie - Faits saillants RLS du Granit, avril 2025 : revenu médian après impôt 35 600 $ (hommes) et 29 600 $ (femmes), sous l'Estrie (37 600 $ / 31 800 $); 54 % de la population occupe un emploi (58,1 % en Estrie); les 4 communautés du RLS (Rivière-Chaudière, Lac-Mégantic, Parc de Frontenac, Monts Mégantic et Gosford) sont en forte défavorisation matérielle.",
         "link": "Un revenu sous la moyenne et la défavorisation matérielle fragilisent l'accès au logement et à l'alimentation, et se traduisent par une prévalence de maladies chroniques plus élevée (37,5 % des adultes c. 32,9 % en Estrie).",
         "real": true
       },
@@ -5008,7 +5008,7 @@
         "no": 3,
         "name": "Emploi et conditions de travail",
         "source": "Développement économique",
-        "indicator": "Taux de travailleurs de 25 à 64 ans 77,6 %, soit 7 845 travailleurs (ISQ 2024, provisoire). La fabrication représente 37 % des emplois selon la SDEG (19 % au Québec) et 27 % de la population active résidente au Recensement de 2021. DSP Estrie - Faits saillants RLS du Granit, avril 2025 : 37,1 % des travailleurs exposés à un niveau élevé de contraintes physiques (25,8 % en Estrie) et 7,8 % de surdité attribuable au travail (4,5 % au QC).",
+        "indicator": "Taux de travailleurs de 25 à 64 ans {{taux_travailleurs}} %, soit {{travailleurs}} travailleurs (ISQ 2024, provisoire). La fabrication représente 37 % des emplois selon la SDEG (19 % au Québec) et 27 % de la population active résidente au Recensement de 2021. DSP Estrie - Faits saillants RLS du Granit, avril 2025 : 37,1 % des travailleurs exposés à un niveau élevé de contraintes physiques (25,8 % en Estrie) et 7,8 % de surdité attribuable au travail (4,5 % au QC).",
         "link": "La vitalité de la grappe bois-forêt et du pôle granit soutient l'emploi, mais la concentration manufacturière crée une vulnérabilité aux chocs sectoriels.",
         "real": true
       },
@@ -5026,7 +5026,7 @@
         "no": 5,
         "name": "Développement de la petite enfance",
         "source": "Milieu de vie",
-        "indicator": "34,9 % des enfants de maternelle 5 ans sont vulnérables dans au moins un domaine de leur développement, contre 28,7 % au Québec (valeur reprise du portrait antérieur; source à préciser). 654 places reconnues en services de garde éducatifs, dont 45 en pouponnière (ministère de la Famille, fichiers du 3 novembre 2026).",
+        "indicator": "34,9 % des enfants de maternelle 5 ans sont vulnérables dans au moins un domaine de leur développement, contre 28,7 % au Québec (valeur reprise du portrait antérieur; source à préciser). {{places_garde}} places reconnues en services de garde éducatifs, dont 45 en pouponnière (ministère de la Famille, fichiers du 3 novembre 2026).",
         "link": "Les premières années orientent la santé, la scolarité et le revenu de toute une vie; l'accès à un service de garde en fait partie.",
         "real": true
       },
@@ -5035,7 +5035,7 @@
         "no": 6,
         "name": "(In)sécurité alimentaire",
         "source": "Économie + Aménagement",
-        "indicator": "145 078 ha de zone agricole, Fromagerie La Chaudière, Meunerie Milanaise (farine bio), marchés de proximité, PDZA et L'ARTERRE. Mais DSP Estrie - Faits saillants RLS du Granit, avril 2025 : indice élevé de risque d'insécurité alimentaire (Monts Mégantic-Gosford, Rivière-Chaudière, Lac-Mégantic); seulement 1 adulte sur 5 consomme 5 portions de fruits et légumes (27,3 % en Estrie, en baisse).",
+        "indicator": "{{zone_agricole}} ha de zone agricole, Fromagerie La Chaudière, Meunerie Milanaise (farine bio), marchés de proximité, PDZA et L'ARTERRE. Mais DSP Estrie - Faits saillants RLS du Granit, avril 2025 : indice élevé de risque d'insécurité alimentaire (Monts Mégantic-Gosford, Rivière-Chaudière, Lac-Mégantic); seulement 1 adulte sur 5 consomme 5 portions de fruits et légumes (27,3 % en Estrie, en baisse).",
         "link": "Systèmes alimentaires locaux robustes = sécurité alimentaire, sauf enjeux d'accès en milieu rural éloigné.",
         "real": true
       },
@@ -5044,7 +5044,7 @@
         "no": 7,
         "name": "Logement",
         "source": "Aménagement du territoire",
-        "indicator": "Valeur foncière moyenne des unifamiliales 293 135 $ (ISQ 2026). Permis 54,8 M$ (2024), conversion villégiature → résidence principale. DSP Estrie - Faits saillants RLS du Granit, avril 2025 : 144 logements sociaux (HLM) en 2021, soit 6 % du parc (léger recul vs 7 % en 2016).",
+        "indicator": "Valeur foncière moyenne des unifamiliales {{valeur_fonciere}} $ (ISQ 2026). Permis {{permis}} M$ ({{permis_annee}}), conversion villégiature → résidence principale. DSP Estrie - Faits saillants RLS du Granit, avril 2025 : 144 logements sociaux (HLM) en 2021, soit 6 % du parc (léger recul vs 7 % en 2016).",
         "link": "La rareté de logements abordables affecte l'attraction de main-d'œuvre, dont les infirmières et le personnel de soins.",
         "real": true
       },
@@ -5072,7 +5072,7 @@
         "no": 10,
         "name": "Services de santé",
         "source": "Aménagement + Gouvernance",
-        "indicator": "DSP Estrie - Faits saillants RLS du Granit, avril 2025 : 27 % de la population a 65 ans ou plus (5 991 personnes), proportion projetée à 36 % (8 021) en 2031; âge médian 52 ans (46 en Estrie). Dispersion sur 2 640 km² et 19 municipalités. (ISQ - périmètre MRC : 31,3 % de 65 ans et plus en 2025.)",
+        "indicator": "DSP Estrie - Faits saillants RLS du Granit, avril 2025 : 27 % de la population a 65 ans ou plus (5 991 personnes), proportion projetée à 36 % (8 021) en 2031; âge médian 52 ans (46 en Estrie). Dispersion sur {{superficie}} km² et {{municipalites}} municipalités. (ISQ - périmètre MRC : 31,3 % de 65 ans et plus en 2025.)",
         "link": "La dispersion territoriale et la pénurie de personnel soignant limitent la proximité des services - enjeu central de gouvernance.",
         "real": true
       },
@@ -5141,7 +5141,7 @@
         "no": 17,
         "name": "Géographie",
         "source": "Aménagement du territoire",
-        "indicator": "19 municipalités réparties sur 2 640 km². 249 696 ha de couvert forestier (PDZA 2018), 1re Réserve internationale de ciel étoilé des Amériques, Cittaslow, qualité de l'air. DSP Estrie - Faits saillants RLS du Granit, avril 2025 : 58,6 % des adultes n'atteignent pas les recommandations d'activité physique - un peu mieux que l'Estrie (64,9 %), un atout d'accès à la nature.",
+        "indicator": "{{municipalites}} municipalités réparties sur {{superficie}} km². {{couvert_forestier}} ha de couvert forestier (PDZA 2018), 1re Réserve internationale de ciel étoilé des Amériques, Cittaslow, qualité de l'air. DSP Estrie - Faits saillants RLS du Granit, avril 2025 : 58,6 % des adultes n'atteignent pas les recommandations d'activité physique - un peu mieux que l'Estrie (64,9 %), un atout d'accès à la nature.",
         "link": "En milieu rural, la distance amplifie l'effet des autres déterminants. L'accès à la nature demeure un atout pour la santé physique et mentale.",
         "real": true
       }
@@ -5255,7 +5255,7 @@
         "desc": "La dynamique du logement conditionne l'attraction de main-d'œuvre, dont le personnel de soins, et la stabilité résidentielle."
       },
       {
-        "from": "Zone agricole 145 078 ha & PDZA",
+        "from": "Zone agricole {{zone_agricole}} ha & PDZA",
         "pillar": "Aménagement / Économie",
         "to": "Sécurité alimentaire",
         "det": "dss06",
@@ -5279,7 +5279,7 @@
         "desc": "La formation locale retient les jeunes et alimente l'emploi qualifié, déterminant amont du revenu."
       },
       {
-        "from": "Ruralité & distances (19 municipalités)",
+        "from": "Ruralité & distances ({{municipalites}} municipalités)",
         "pillar": "Aménagement du territoire",
         "to": "Accès aux services",
         "det": "dss17",
@@ -5292,7 +5292,7 @@
         "to": "Cohésion & autonomie",
         "det": "dss09",
         "strength": "Moyen",
-        "desc": "L'aide à domicile communautaire soutient l'autonomie des aînés dans toutes les 19 municipalités."
+        "desc": "L'aide à domicile communautaire soutient l'autonomie des aînés dans toutes les {{municipalites}} municipalités."
       }
     ],
     "cadre": {
@@ -5840,13 +5840,13 @@
       },
       {
         "label": "Travailleurs de 25-64 ans",
-        "value": "7 845",
+        "value": "{{travailleurs}}",
         "unit": "ISQ 2024 (provisoire)",
         "real": true
       },
       {
         "label": "Taux de travailleurs 25-64",
-        "value": "77,6 %",
+        "value": "{{taux_travailleurs}} %",
         "unit": "ISQ 2024",
         "real": true
       },
@@ -9064,7 +9064,7 @@
     "statut": "peuple",
     "annee": "2026",
     "source": "Parc de logements : Recensement de 2021 (Statistique Canada), les 19 municipalités · Services de garde : ministère de la Famille, Données Québec, extraction du 2026-11-20 · Logement social : SHQ et DSP de l'Estrie, Faits saillants RLS du Granit (avril 2025).",
-    "note": "Volet mis à jour (v4.10). Parc de logements et ménages locataires : valeurs du Recensement de 2021 pour les 19 municipalités, lues dans le service Web de Statistique Canada. Le territoire compte 12 249 logements privés, dont 9 863 occupés par des résidents habituels; l'écart correspond aux chalets, aux résidences secondaires et aux logements vacants. Services de garde en installation : liste officielle du ministère de la Famille, extraite automatiquement quatre fois par an (8 installations, 273 places). Milieu familial : 381 places au permis du bureau coordonnateur et 48 responsables reconnues, à l'échelle de la MRC; la répartition municipale n'est pas publiée. Logement social : 144 HLM à l'échelle de la MRC (DSP de l'Estrie et SHQ, 2021); répartition municipale à documenter.",
+    "note": "Volet mis à jour (v4.10). Parc de logements et ménages locataires : valeurs du Recensement de 2021 pour les 19 municipalités, lues dans le service Web de Statistique Canada. Le territoire compte {{logements_prives}} logements privés, dont {{logements_occupes}} occupés par des résidents habituels; l'écart correspond aux chalets, aux résidences secondaires et aux logements vacants. Services de garde en installation : liste officielle du ministère de la Famille, extraite automatiquement quatre fois par an (8 installations, 273 places). Milieu familial : 381 places au permis du bureau coordonnateur et 48 responsables reconnues, à l'échelle de la MRC; la répartition municipale n'est pas publiée. Logement social : 144 HLM à l'échelle de la MRC (DSP de l'Estrie et SHQ, 2021); répartition municipale à documenter.",
     "sourcesPistes": "<strong>Sources</strong><br><strong>Logements</strong> - Recensement de 2021 (Statistique Canada, Profil du recensement, subdivisions de recensement), pour les 19 municipalités. Le parc affiché correspond aux logements privés occupés par des résidents habituels (9 863). Le total des logements privés (12 249) inclut les chalets, les résidences secondaires et les logements vacants. Les ménages locataires (2 370) proviennent de l'échantillon de 25 % et sont arrondis; dans les petites municipalités, ils portent une marge d'erreur appréciable. Logement social : 144 HLM à l'échelle de la MRC (DSP de l'Estrie, Faits saillants RLS du Granit, avril 2025; SHQ). Aucune source ouverte ne donne les unités par municipalité; ce chiffre reste à obtenir de l'Office d'habitation.<br><strong>Services de garde</strong> - Ministère de la Famille, « Liste des centres de la petite enfance (CPE) et des garderies en fonction » et « Liste des bureaux coordonnateurs de la garde éducative en milieu familial » (Données Québec, licence CC-BY 4.0), extraction automatique du 2026-11-20. 8 installations totalisent 273 places, dont 45 pour les poupons. Le bureau coordonnateur du territoire (CPE Sous les Étoiles, MRC Le Granit) détient 381 places en milieu familial et reconnaît 48 responsables.<br><strong>Mise à jour</strong> - Ces données se rafraîchissent d'elles-mêmes par le flux « Milieu de vie - Granit » du dépôt (janvier, avril, juillet, octobre). Elles priment sur les valeurs saisies dans le chiffrier.<br><strong>Dénominateur utile</strong> - enfants de 0 à 4 ans par municipalité (portrait démographique ISQ) pour calculer un ratio de places.",
     "legende": {
       "real": "Donnée officielle sourcée (recensement / registre)",

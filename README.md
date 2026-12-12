@@ -1,4 +1,4 @@
-# Tableau de bord territorial - MRC du Granit (v4.29)
+# Tableau de bord territorial - MRC du Granit (v4.30)
 
 Outil interne de développement territorial à trois piliers (économie, aménagement, santé). Hébergé sur GitHub Pages.
 
@@ -28,6 +28,15 @@ Outil interne de développement territorial à trois piliers (économie, aménag
 | `data/appariement.json` | Liens entre les fiches locales et le Registraire (par NEQ) |
 
 Ces fichiers doivent se trouver dans le même dossier du dépôt.
+
+## Nouveautés de la version 4.30 (valeurs liées)
+
+- Une valeur qui revient à plusieurs endroits n'est saisie qu'à sa source. Ailleurs, les textes portent un jeton entre accolades doubles, par exemple `{{population}}` ou `{{permis}}`, que la plateforme remplace à l'affichage (vues, rapport, impression).
+- 23 valeurs liées : population, nombre de municipalités, superficie, densité, travailleurs, taux de travailleurs, revenu d'emploi médian et écart avec le Québec, permis de bâtir, zone agricole, couvert forestier, logements, places de garde, membres touristiques, etc. La liste, la valeur du moment, la source et le jeton sont dans la Légende, bloc « Valeurs liées ».
+- Les jetons remplacent 26 répétitions dans `data.json` (indicateurs clés, déterminants, secteurs, main-d'œuvre, liens, logements) et une quinzaine de valeurs écrites en dur dans `index.html`.
+- La population vient de la somme des feuilles municipales, et la série des permis de la vue Tendances suit celle du pilier Aménagement.
+- Dans le chiffrier Excel, les cellules concernées affichent le jeton; l'aller-retour du chiffrier reste sans différence. Un jeton inconnu reste affiché tel quel.
+- Code : `vlValeurs()`, `vlTexte()`, `vlRafraichir()` et `VL_DEF` dans `index.html`. `granit-excel.js` et `granit-import.js` ne sont pas touchés.
 
 ## Nouveautés de la version 4.29 (pilier Aménagement : Plans et stratégie)
 

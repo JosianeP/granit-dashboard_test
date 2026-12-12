@@ -301,6 +301,7 @@
       h += '<div class="card mb18" style="margin-bottom:14px"><div class="ct">Une entreprise, une ligne</div><div style="font-size:14px;color:var(--text2);line-height:1.6">' +
         'Le tableau réunit le Registraire, le répertoire économique local et les membres touristiques. ' +
         '<strong>' + fmt(S.ap.lieEco) + '</strong> des ' + fmt(S.ap.eco) + ' fiches locales et <strong>' + fmt(S.ap.lieTour) + '</strong> des ' + fmt(S.ap.tour) + ' membres touristiques sont rattachés à leur inscription par le NEQ; leur description et leurs emplois s\'affichent sur la ligne du registre. ' +
+        (function () { var nl = S.rows.filter(function (x) { return x.local; }).length, nt = S.rows.filter(function (x) { return x.tour; }).length, d = (S.ap.eco - nl) + (S.ap.tour - nt); return d > 0 ? 'Quand plusieurs fiches renvoient à une même inscription, elles partagent une ligne; les filtres comptent donc ' + fmt(nl) + ' lignes du répertoire local et ' + fmt(nt) + ' lignes touristiques. ' : ''; })() +
         'Les <strong>' + fmt(S.ap.hors) + '</strong> autres figurent comme lignes <span class="rq-pill rq-p-hors">Hors registre</span>, dont ' + fmt(S.ap.propose) + ' pour lesquelles un rapprochement est proposé et reste à valider. ' +
         'Les indicateurs et les graphiques ci-dessus ne comptent que les inscriptions du Registraire.</div></div>';
     } else if (S.nLocal) {

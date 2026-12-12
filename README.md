@@ -1,4 +1,4 @@
-# Tableau de bord territorial - MRC du Granit (v4.27)
+# Tableau de bord territorial - MRC du Granit (v4.28)
 
 Outil interne de développement territorial à trois piliers (économie, aménagement, santé). Hébergé sur GitHub Pages.
 
@@ -28,6 +28,17 @@ Outil interne de développement territorial à trois piliers (économie, aménag
 | `data/appariement.json` | Liens entre les fiches locales et le Registraire (par NEQ) |
 
 Ces fichiers doivent se trouver dans le même dossier du dépôt.
+
+## Nouveautés de la version 4.28 (cohérence des données)
+
+- Superficie : une seule valeur partout, 2 640 km² de superficie terrestre (décret de population 2026, 19 municipalités). L'ancienne valeur de 2 736 km², qui datait du territoire à 20 municipalités, est retirée des vues Municipalités et Aménagement, avec la part de l'Estrie et le rang qui en découlaient.
+- Zone agricole (145 078 ha) et couvert forestier (249 696 ha) : la source est précisée (PDZA 2018, territoire à 20 municipalités). Le « 16 % d'érablières » décrivait à tort une part du couvert forestier; le PDZA donne un potentiel acéricole de 45 366 ha, soit 16 % du territoire.
+- Tendances : l'écart du revenu d'emploi médian avec le Québec est de −14 % (et non −7 %), et 77,6 % est le taux de travailleurs de 25 à 64 ans (et non le taux d'emploi).
+- Renvois à l'ancienne numérotation des déterminants (« D8 ») remplacés par les déterminants 10 (Services de santé) et 17 (Géographie).
+- Hébergement touristique : le levier est décrit selon le projet de loi 67 (adopté en 2021, en vigueur le 25 mars 2023).
+- Libellés : « Logements occupés » (résidents habituels, Recensement de 2021), « places en CPE ou garderie » sur les fiches municipales, « Membres touristiques dans la MRC » (141) dans l'Aperçu, décimales à la française dans les affectations.
+- Registre : une phrase explique l'écart entre le nombre de fiches et le nombre de lignes des filtres « Répertoire local » et « Tourisme ».
+- Les données embarquées dans `index.html` (affichées avant le chargement de `data.json`) sont remises au même contenu que `data.json`; elles dataient de juin 2026.
 
 ## Nouveautés de la version 4.27 (lisibilité, sans dédoublement)
 

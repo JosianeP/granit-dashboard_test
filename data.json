@@ -115,7 +115,7 @@
       "dir": "up",
       "cat": "primaire",
       "icon": "s5",
-      "desc": "2e au QC en erablières (19 455 ha, 62,3 % de l'Estrie). Érablière-école Saint-Romain (15 000 entailles bio), CFP Le Granit, L'Érable a son meilleur, Marché Ruisseau d'Or (Piopolis)."
+      "desc": "2e au QC en érablières (19 455 ha, 62,3 % de l'Estrie). Érablière-école Saint-Romain (15 000 entailles bio), CFP Le Granit, L'Érable a son meilleur, Marché Ruisseau d'Or (Piopolis)."
     },
     {
       "id": "s6",
@@ -4865,13 +4865,13 @@
         {
           "label": "Zone agricole (LPTAA)",
           "ha": 145078,
-          "note": "Donnée réelle - PDZA MRC du Granit",
+          "note": "PDZA 2018 : 51,2 % du territoire d'alors (20 municipalités, avant le transfert de Courcelles).",
           "real": true
         },
         {
           "label": "Couvert forestier",
           "ha": 249696,
-          "note": "Donnée réelle - dont 16 % en érablière. Recoupe la zone agricole et la zone blanche.",
+          "note": "PDZA 2018 : 88,1 % du territoire d'alors (20 municipalités, avant le transfert de Courcelles). Potentiel acéricole de 45 366 ha, soit 16 % de ce territoire. Recoupe la zone agricole et la zone blanche.",
           "real": true
         }
       ],
@@ -4979,7 +4979,7 @@
           "note": "Pression sur logement abordable"
         }
       ],
-      "lever": "Levier municipal : le zonage (Loi 67, 2023) permet de contingenter l'hébergement touristique et de protéger le parc de logements de longue durée."
+      "lever": "Levier municipal : le règlement de zonage permet d'encadrer l'hébergement touristique. Depuis le 25 mars 2023, interdire ou limiter la location de courte durée d'une résidence principale exige une procédure référendaire adaptée (projet de loi 67, adopté en 2021)."
     }
   },
   "sante": {
@@ -5141,7 +5141,7 @@
         "no": 17,
         "name": "Géographie",
         "source": "Aménagement du territoire",
-        "indicator": "19 municipalités réparties sur 2 640 km². 249 696 ha de couvert forestier, 1re Réserve internationale de ciel étoilé des Amériques, Cittaslow, qualité de l'air. DSP Estrie - Faits saillants RLS du Granit, avril 2025 : 58,6 % des adultes n'atteignent pas les recommandations d'activité physique - un peu mieux que l'Estrie (64,9 %), un atout d'accès à la nature.",
+        "indicator": "19 municipalités réparties sur 2 640 km². 249 696 ha de couvert forestier (PDZA 2018), 1re Réserve internationale de ciel étoilé des Amériques, Cittaslow, qualité de l'air. DSP Estrie - Faits saillants RLS du Granit, avril 2025 : 58,6 % des adultes n'atteignent pas les recommandations d'activité physique - un peu mieux que l'Estrie (64,9 %), un atout d'accès à la nature.",
         "link": "En milieu rural, la distance amplifie l'effet des autres déterminants. L'accès à la nature demeure un atout pour la santé physique et mentale.",
         "real": true
       }
@@ -5199,7 +5199,7 @@
         ]
       },
       {
-        "name": "Zonage & logement (Loi 67)",
+        "name": "Zonage et logement",
         "emoji": "",
         "scope": "Municipalités",
         "desc": "Encadrement de l'hébergement touristique pour protéger le parc de logements de longue durée - agit sur le déterminant logement et l'attraction de main-d'œuvre soignante.",

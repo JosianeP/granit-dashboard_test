@@ -10527,5 +10527,146 @@
     ],
     "source": "Statistique Canada, Dictionnaire du Recensement de la population de 2021, Mesure de faible revenu après impôt (MFR-ApI), seuil de 26 503 $ pour un ménage d'une personne en 2020. Chaire de recherche en fiscalité et en finances publiques de l'Université de Sherbrooke pour la classe moyenne, définie entre 75 % et 150 % du revenu médian ajusté.",
     "note": "Les tranches « modeste » et « élevé » sont les intervalles résiduels de part et d'autre de la classe moyenne; elles ne sont pas des catégories officielles. D'autres travaux étendent la classe moyenne jusqu'à 200 % du revenu médian. Montants arrondis à la centaine de dollars. Le taux de faible revenu des familles affiché au bandeau provient de l'ISQ (données fiscales de 2023) et repose sur ses propres seuils, non sur les bornes de 2020 présentées ici."
+  },
+  "plans": {
+    "strategie": {
+      "titre": "Planification stratégique 2021-2026",
+      "adoption": "Adoptée par le conseil des maires le 16 juin 2021. Sa mise à jour quinquennale figure aux priorités d'intervention 2025-2026.",
+      "annee": "2025",
+      "total": 123,
+      "axes": [
+        {
+          "label": "Une économie innovante et distinctive",
+          "actions": 21,
+          "pilier": "eco"
+        },
+        {
+          "label": "Un territoire plus grand que nature, protégé et mis en valeur",
+          "actions": 31,
+          "pilier": "am"
+        },
+        {
+          "label": "Une région attractive qui cultive le bien-être de ses citoyens",
+          "actions": 34,
+          "pilier": "sa"
+        },
+        {
+          "label": "Un leadership visionnaire et rassembleur",
+          "actions": 37,
+          "pilier": ""
+        }
+      ],
+      "source": "Rapport annuel 2025 de la MRC du Granit, p. 5 · Communiqué du 17 juin 2021 · Priorités d'intervention du FRR volet 2, 2025-2026 (26 novembre 2025)."
+    },
+    "outils": [
+      {
+        "nom": "Schéma d'aménagement révisé",
+        "statut": "En révision",
+        "fait": "En vigueur depuis le 28 avril 2003. La MRC a entrepris sa révision en 2025.",
+        "determinants": [
+          "Logement",
+          "Géographie"
+        ],
+        "vue": "am-land",
+        "vueLabel": "Affectation du territoire"
+      },
+      {
+        "nom": "Plan climat",
+        "statut": "En élaboration",
+        "fait": "Premier plan climat de la MRC. Inventaire des émissions de GES réalisé.",
+        "determinants": [],
+        "vue": "am-climat",
+        "vueLabel": "Inventaire des GES"
+      },
+      {
+        "nom": "Plan de mobilité durable",
+        "statut": "En œuvre",
+        "fait": "Mis en œuvre en 2025 et arrimé au Plan climat.",
+        "determinants": [
+          "Services de santé",
+          "Géographie"
+        ],
+        "vue": "",
+        "vueLabel": ""
+      },
+      {
+        "nom": "Plan régional des milieux humides et hydriques",
+        "statut": "En œuvre",
+        "fait": "En 2025, rédaction d'un règlement de protection des milieux humides et projets de restauration.",
+        "determinants": [],
+        "vue": "",
+        "vueLabel": ""
+      },
+      {
+        "nom": "Plan de développement de la zone agricole",
+        "statut": "Plan d'action 2025-2028",
+        "fait": "Portrait de 2018. Plan d'action révisé pour 2025-2028, 17 actions.",
+        "determinants": [
+          "(In)sécurité alimentaire"
+        ],
+        "vue": "",
+        "vueLabel": ""
+      },
+      {
+        "nom": "Plan de gestion des matières résiduelles",
+        "statut": "En vigueur",
+        "fait": "7 objectifs, 5 orientations et 45 actions.",
+        "determinants": [],
+        "vue": "",
+        "vueLabel": ""
+      },
+      {
+        "nom": "Politique familiale et des aînés (PFM-MADA)",
+        "statut": "En élaboration",
+        "fait": "Consultations citoyennes commencées en 2025.",
+        "determinants": [
+          "Exclusion sociale"
+        ],
+        "vue": "eco-mada",
+        "vueLabel": "Constats du milieu"
+      }
+    ],
+    "outilsSource": "Rapport annuel 2025 de la MRC du Granit, p. 7, 22, 26, 27, 29 et 30 · Règlements de modification du schéma (2022) · PDZA 2018 et plan d'action révisé 2025-2028.",
+    "service": {
+      "annee": "2025",
+      "items": [
+        {
+          "v": "23",
+          "l": "modifications aux règlements d'urbanisme",
+          "d": "Aménagement"
+        },
+        {
+          "v": "8",
+          "l": "municipalités utilisant le service d'inspection",
+          "d": "Inspection"
+        },
+        {
+          "v": "93 000",
+          "l": "visites des cartes interactives",
+          "d": "Géomatique"
+        },
+        {
+          "v": "19 685",
+          "l": "unités d'évaluation",
+          "d": "Évaluation"
+        },
+        {
+          "v": "2 676",
+          "l": "permis reçus et traités",
+          "d": "Évaluation"
+        },
+        {
+          "v": "8",
+          "l": "projets soutenus par le Programme d'aménagement durable des forêts",
+          "d": "Forêts"
+        }
+      ],
+      "source": "Rapport annuel 2025 de la MRC du Granit, p. 26, 28 et 29."
+    },
+    "ailleurs": {
+      "texte": "Les documents du schéma, les règlements et les cartes interactives sont sur le site de la MRC.",
+      "url": "https://www.mrcgranit.qc.ca",
+      "libelle": "mrcgranit.qc.ca"
+    }
   }
 }

@@ -1,4 +1,4 @@
-# Tableau de bord territorial - MRC du Granit (v4.28)
+# Tableau de bord territorial - MRC du Granit (v4.29)
 
 Outil interne de développement territorial à trois piliers (économie, aménagement, santé). Hébergé sur GitHub Pages.
 
@@ -28,6 +28,15 @@ Outil interne de développement territorial à trois piliers (économie, aménag
 | `data/appariement.json` | Liens entre les fiches locales et le Registraire (par NEQ) |
 
 Ces fichiers doivent se trouver dans le même dossier du dépôt.
+
+## Nouveautés de la version 4.29 (pilier Aménagement : Plans et stratégie)
+
+- Nouvelle vue « Plans et stratégie » dans le pilier Aménagement (`#view-am-plans`, données dans `plans` de `data.json`). Elle ne reprend pas les documents du site de la MRC; elle suit l'état des plans et les relie aux vues de la plateforme.
+- Planification stratégique 2021-2026 : actions réalisées ou avancées par axe en 2025, l'axe du territoire mis en évidence.
+- Outils de planification liés au territoire : état, repère daté, déterminants de la santé touchés et lien vers la vue correspondante (Affectation, Inventaire des GES, Constats du milieu).
+- Le service en 2025 : six repères chiffrés tirés du rapport annuel de la MRC.
+- La vue est ajoutée au rapport. Le rapport ne mentionne plus la part de l'Estrie dans la superficie.
+- À faire : la section `plans` n'est pas encore dans le chiffrier Excel, parce que `granit-excel.js` n'a pas été touché. Les déterminants associés à chaque outil sont une proposition à valider.
 
 ## Nouveautés de la version 4.28 (cohérence des données)
 

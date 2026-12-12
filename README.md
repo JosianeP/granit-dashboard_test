@@ -36,7 +36,8 @@ Ces fichiers doivent se trouver dans le même dossier du dépôt.
 - Outils de planification liés au territoire : état, repère daté, déterminants de la santé touchés et lien vers la vue correspondante (Affectation, Inventaire des GES, Constats du milieu).
 - Le service en 2025 : six repères chiffrés tirés du rapport annuel de la MRC.
 - La vue est ajoutée au rapport. Le rapport ne mentionne plus la part de l'Estrie dans la superficie.
-- À faire : la section `plans` n'est pas encore dans le chiffrier Excel, parce que `granit-excel.js` n'a pas été touché. Les déterminants associés à chaque outil sont une proposition à valider.
+- Le chiffrier Excel gagne une feuille « MRC - Plans » (axes, outils, repères du service, textes et sources), ajoutée dans `granit-excel.js`.
+- Les déterminants associés à chaque outil sont une proposition à valider.
 
 ## Nouveautés de la version 4.28 (cohérence des données)
 

@@ -325,6 +325,29 @@
     var detIds = ((D.sante && D.sante.determinants) || []).map(function (d) { return d.id; });
     var DET_NOTE = detIds.length ? ' Identifiants des déterminants : ' + detIds[0] + ' à ' + detIds[detIds.length - 1] + ' (voir le tableau « Déterminants de la santé »).' : '';
 
+    /* ── MRC - Plans (v4.29) : vue « Plans et stratégie » du pilier Aménagement ── */
+    if (D.plans) sheets.push({
+      name: 'MRC - Plans', kind: 'mrc', intro: 'Vue « Plans et stratégie » du pilier Aménagement : planification stratégique, outils de planification liés au territoire et repères annuels du service.',
+      blocks: [
+        { type: 'fields', title: 'Planification stratégique', items: [fld('plans.strategie.titre', 'Titre affiché', 'text'), fld('plans.strategie.annee', 'Année du bilan', 'text'), fld('plans.strategie.total', 'Actions réalisées ou avancées - total', 'int'),
+          fld('plans.strategie.adoption', 'Note affichée (adoption, mise à jour)', 'text'), fld('plans.strategie.source', 'Source affichée', 'text')] },
+        { type: 'table', id: 'plAxes', title: 'Planification stratégique - actions par axe', path: 'plans.strategie.axes', keyOf: ix('x'),
+          columns: [col('label', 'Axe', 'text', { width: 62, required: true }), col('actions', 'Actions réalisées ou avancées', 'int', { width: 18 }), col('pilier', 'Pilier de la plateforme', 'enum', { enum: ['eco', 'am', 'sa'], width: 14 })],
+          allowAdd: true, spare: 2, newItem: function () { return { label: '', actions: 0, pilier: '' }; }, note: 'Pilier : eco, am ou sa. L\'axe marqué « am » est mis en évidence dans la vue. Laisser vide si l\'axe ne correspond à aucun pilier.' },
+        { type: 'table', id: 'plOutils', title: 'Outils de planification liés au territoire', path: 'plans.outils', keyOf: ix('o'),
+          columns: [col('nom', 'Outil', 'text', { width: 44, required: true }), col('statut', 'État', 'text', { width: 22 }), col('fait', 'Repère (texte affiché)', 'text', { width: 70 }), col('determinants', 'Déterminants touchés', 'list', { width: 26 }),
+            col('vue', 'Vue liée (identifiant)', 'text', { width: 16 }), col('vueLabel', 'Libellé du lien', 'text', { width: 26 })],
+          allowAdd: true, spare: 3, newItem: function () { return { nom: '', statut: '', fait: '', determinants: [], vue: '', vueLabel: '' }; },
+          note: LIST_NOTE + ' Déterminants : écrire le nom affiché (ex. Logement, Géographie). Un état contenant « révision » ou « élaboration » change la couleur de la pastille. Vue liée : identifiant d\'une vue de la plateforme (ex. am-land, am-climat, eco-mada), ou vide.' },
+        { type: 'fields', title: 'Outils de planification - source', items: [fld('plans.outilsSource', 'Source affichée', 'text')] },
+        { type: 'fields', title: 'Le service - paramètres', items: [fld('plans.service.annee', 'Année', 'text'), fld('plans.service.source', 'Source affichée', 'text')] },
+        { type: 'table', id: 'plService', title: 'Le service - repères de l\'année', path: 'plans.service.items', keyOf: ix('s'),
+          columns: [col('v', 'Valeur (telle qu\'affichée)', 'text', { width: 16, required: true }), col('l', 'Libellé', 'text', { width: 62 }), col('d', 'Service', 'text', { width: 18 })],
+          allowAdd: true, spare: 3, newItem: function () { return { v: '', l: '', d: '' }; } },
+        { type: 'fields', title: 'Renvoi au site de la MRC', items: [fld('plans.ailleurs.texte', 'Texte affiché', 'text'), fld('plans.ailleurs.libelle', 'Libellé du lien', 'text'), fld('plans.ailleurs.url', 'Adresse (https://…)', 'text')] }
+      ]
+    });
+
     /* ── compléments des feuilles existantes ── */
     pushAll(sheetByName('MRC - Général'), [
       txts('Repères de revenu - paramètres', [['reperesRevenu.annee', 'Année de référence'], ['reperesRevenu.seuilMfrUnePersonne', 'Seuil de la Mesure de faible revenu - une personne', '$', 'int']]),

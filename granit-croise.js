@@ -67,9 +67,9 @@
       '.gx-reg{font-size:12.5px;color:var(--muted);margin-top:3px}' +
       '.gx-tb{width:100%;border-collapse:collapse;font-size:14px}.gx-tb td,.gx-tb th{padding:7px 8px;border-bottom:1px solid var(--border);text-align:left}' +
       '.gx-tb th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}.gx-tb td.n,.gx-tb th.n{text-align:right;font-variant-numeric:tabular-nums}' +
-      '.gx-frais{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-6px 0 16px}' +
+      '.gx-frais{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:-6px 0 16px}' +
       '.gx-frais-t{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-right:4px}' +
-      '.gx-frais-i{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;border:1px solid var(--border);background:var(--white);font:inherit;font-size:13px;color:var(--text2);cursor:pointer}' +
+      '.gx-frais-i{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:999px;border:1px solid var(--border);background:var(--white);font:inherit;font-size:13px;color:var(--text2);cursor:pointer}' +
       '.gx-frais-i:hover{border-color:var(--g400)}.gx-frais-i b{font-weight:700;color:var(--text)}' +
       '.gx-frais-i i{width:8px;height:8px;border-radius:50%;background:var(--muted2)}.gx-frais-i i.auto{background:#668e3c;box-shadow:0 0 0 3px rgba(102,142,60,.18)}' +
       '.sc-reg{font-size:12.5px;color:var(--muted);margin-top:7px;line-height:1.35}.sc-reg b{color:var(--text);font-weight:700}';
@@ -309,12 +309,12 @@
     var el = document.getElementById('gxFrais'); if (!el || !window.D) return;
     var L = pret() ? R().libelles : null, t = [];
     function d(iso) { return L ? L.dateFr(iso) : iso; }
-    if (pret()) t.push(['Entreprises', 'Registraire, ' + d(R().extraction()), 'auto']);
-    if (X.garde) t.push(['Services de garde', 'ministère de la Famille, ' + d(X.garde.resume.extraction), 'auto']);
-    if (X.rec) t.push(['Logements', 'Recensement de 2021', 'auto']);
-    t.push(['Autres données', 'chiffrier de la MRC, ' + ((window.D.meta && window.D.meta.quarter) || ''), 'man']);
+    if (pret()) t.push(['Entreprises', d(R().extraction()), 'auto', 'Registraire des entreprises']);
+    if (X.garde) t.push(['Services de garde', d(X.garde.resume.extraction), 'auto', 'ministère de la Famille']);
+    if (X.rec) t.push(['Logements', '2021', 'auto', 'Recensement']);
+    t.push(['Autres données', (window.D.meta && window.D.meta.quarter) || '', 'man', 'chiffrier de la MRC']);
     el.innerHTML = '<div class="gx-frais"><span class="gx-frais-t">Données à jour</span>' + t.map(function (x) {
-      return '<button class="gx-frais-i" onclick="voirLegende(\'lgd-maj\')" title="Voir les sources et le calendrier des mises à jour"><i class="' + x[2] + '"></i><b>' + esc(x[0]) + '</b> ' + esc(x[1]) + '</button>';
+      return '<button class="gx-frais-i" onclick="voirLegende(\'lgd-maj\')" title="' + esc(x[3]) + '. Voir les sources et le calendrier des mises à jour"><i class="' + x[2] + '"></i><b>' + esc(x[0]) + '</b> ' + esc(x[1]) + '</button>';
     }).join('') + '</div>';
   }
 

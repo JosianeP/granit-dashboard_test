@@ -930,6 +930,44 @@ h2,h3{font-family:'Fraunces',serif;letter-spacing:-.01em}
 /* Le survol d'un bouton plein gardait un fond pâle sous un texte blanc */
 .btn-p:hover{background:var(--pillar-color);border-color:var(--pillar-color)}
 @media print{.pb-burger,.nav-bd{display:none!important}}
+/* ═══ UX-UI v4.27 ═══ */
+.ct-sub{font-weight:500;color:var(--muted);font-size:13px;margin-left:4px}
+/* Aperçu : les deux rangées de repères se lisent comme une seule liste */
+body .ov-reperes{columns:300px 3;column-gap:46px;margin:0 0 26px;padding:0 0 2px;max-width:1180px}
+body .ov-reperes>.ss-row,body .ov-reperes>.kpi-grid{display:contents}
+.ov-reperes>.rp-hote{column-span:all}
+/* Déterminants : fiche courte, détail au clic */
+.det-outils{grid-column:1/-1;display:flex;justify-content:flex-end;margin-bottom:-3px}
+.det-card{display:flex;flex-direction:column;align-items:stretch}
+.det-tete{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+.det-tete .det-no{margin-bottom:0;flex-shrink:0}
+.det-tete .det-name{margin:3px 0 0}
+.det-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.det-tags .det-source{margin-top:0}
+.det-card .det-link{font-size:13.5px;margin-top:11px}
+.det-card.det-repli:not(.ouvert) .det-indicator,.det-card:not(.ouvert)>.md-det-t{display:none}
+.det-plus{display:none;order:99;align-self:flex-start;align-items:center;gap:6px;margin-top:11px;padding:6px 0;border:none;background:none;cursor:pointer;font-family:'DM Sans',system-ui,sans-serif;font-size:13px;font-weight:700;color:var(--sa700)}
+.det-plus:hover{text-decoration:underline}
+.det-plus:focus-visible{outline:2px solid var(--sa600);outline-offset:3px;border-radius:4px}
+.det-plus .ic{opacity:1;transition:transform .15s}
+.det-card.ouvert .det-plus .ic{transform:rotate(180deg)}
+.det-card.det-repli .det-plus,.det-card:has(>.md-det-t) .det-plus{display:inline-flex}
+#reportRoot .det-indicator,#reportRoot .md-det-t{display:block!important}
+#reportRoot .det-plus,#reportRoot .det-outils{display:none!important}
+@media print{.det-indicator,.det-card>.md-det-t{display:block!important}.det-plus,.det-outils{display:none!important}}
+/* Tableaux d'entreprises : une fiche par ligne sur téléphone */
+@media(max-width:760px){
+  .co-table,.co-table tbody{display:block;border:none;background:none;box-shadow:none;border-radius:0;overflow:visible}
+  .co-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .co-table tr{display:block;background:var(--white);border:1px solid var(--border);border-radius:var(--r2);padding:13px 14px;margin-bottom:9px;box-shadow:var(--sh-sm)}
+  .co-table td{display:block;padding:0;border:none;text-align:left!important;font-size:14px}
+  .co-table tr:hover td{background:none}
+  .co-table td:first-child{margin-bottom:8px;font-size:15px}
+  .co-table td[data-l]:not(:first-child){position:relative;padding:5px 0 5px 132px;min-height:30px;border-top:1px solid var(--border2)}
+  .co-table td[data-l]:not(:first-child)::before{content:attr(data-l);position:absolute;left:0;top:7px;width:126px;font-size:11px;font-weight:700;letter-spacing:.2px;text-transform:uppercase;color:var(--muted2);line-height:1.3}
+  .co-table td:empty{display:none}
+  .co-status-tag{margin-top:0}
+}
 </style>
 </head>
 <body>
@@ -946,7 +984,7 @@ h2,h3{font-family:'Fraunces',serif;letter-spacing:-.01em}
     <div class="pb-brand-text">
       <div class="org">Estrie</div>
       <div class="name">Tableau de bord territorial</div>
-      <div class="ver" id="verLabel">v4.26</div>
+      <div class="ver" id="verLabel">v4.27</div>
     </div>
   </div>
   <nav class="pillar-tabs">
@@ -1065,12 +1103,11 @@ h2,h3{font-family:'Fraunces',serif;letter-spacing:-.01em}
         <div class="section-header"><div class="sh-left"><h2>Aperçu général</h2><p id="ovQuarter">Portrait économique du territoire</p></div><span class="pillar-badge pb-eco">Économie</span></div>
         <div id="gxFrais"></div>
         <div id="gcApercu"></div>
-        <div class="ss-row" id="statsStrip"></div>
-        <div class="kpi-grid" id="kpiGrid"></div>
-        <div style="display:grid;grid-template-columns:1fr 280px;gap:12px;margin-bottom:18px">
-          <div class="card"><div class="ct">Emplois estimés par secteur</div><div style="position:relative;height:400px"><canvas id="barChart"></canvas><div class="no-chart-msg" id="noBarMsg" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="14" width="4" height="7" rx="1"/><rect x="10" y="9" width="4" height="12" rx="1"/><rect x="17" y="4" width="4" height="17" rx="1"/></svg><span>Chargement du graphique...</span></div></div><div class="lgd-note-emp" id="ovEmpNote"></div></div>
-          <div class="card"><div class="ct">Répartition des emplois</div><div style="position:relative;height:185px"><canvas id="donutChart"></canvas></div><div class="dl" id="donutLegend"></div></div>
+        <div class="ov-reperes">
+          <div class="ss-row" id="statsStrip"></div>
+          <div class="kpi-grid" id="kpiGrid"></div>
         </div>
+                <div class="card" style="margin-bottom:18px"><div class="ct">Emplois estimés par secteur <span class="ct-sub">et part du total</span></div><div style="position:relative;height:430px"><canvas id="barChart"></canvas><div class="no-chart-msg" id="noBarMsg" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="14" width="4" height="7" rx="1"/><rect x="10" y="9" width="4" height="12" rx="1"/><rect x="17" y="4" width="4" height="17" rx="1"/></svg><span>Chargement du graphique...</span></div></div><div class="lgd-note-emp" id="ovEmpNote"></div></div>
         <div style="font-size:14.5px;font-weight:700;margin-bottom:11px;color:var(--text)">Secteurs industriels - cliquez pour voir les entreprises</div>
         <div class="sg" id="overviewSectors"></div>
       </div>
@@ -1769,7 +1806,7 @@ function renderAll(){
     var majTxt=majDate(D.meta.updatedDate);
     document.getElementById('sbQ').textContent=majTxt||D.meta.quarter||'-';
     document.getElementById('sbBy').textContent=D.meta.quarter?'Chiffrier de la MRC : '+D.meta.quarter:(D.meta.updatedBy||'');
-    document.getElementById('verLabel').textContent='v4.26';
+    document.getElementById('verLabel').textContent='v4.27';
     var ovq=document.getElementById('ovQuarter'); if(ovq)ovq.textContent='Portrait économique du territoire - MRC du Granit'+(majTxt?', mis à jour le '+majTxt:'');
   }
   allMLPairs=getMLSuggestions();
@@ -1834,6 +1871,7 @@ function ss(v,l){return '<div class="ss"><div class="ss-v">'+v+'</div><div class
 function renderKPIs(){
   if(!D.kpis)return;
   document.getElementById('kpiGrid').innerHTML=D.kpis.map(function(k){
+    if(/^Population totale/i.test(k.label||''))return '';
     var dc=k.trend==='up'?'d-up':k.trend==='down'?'d-down':'d-flat';
     var badge=k.src==='valide'?'<span class="prov prov-reel">Réel</span>':k.src==='estim'?'<span class="prov prov-est">Estimation</span>':'';
     return '<div class="kpi"><div class="kpi-l">'+k.label+badge+'</div><div class="kpi-v">'+k.value+'</div>'+
@@ -2167,7 +2205,7 @@ function renderTrCatChart(){
   var pc=(D.tourisme.parCategorie||[]);
   var pal=['#0e7490','#d97706','#668e3c','#7c3aed','#0369a1','#b45309','#0b5673','#be185d','#374151','#0891b2'];
   charts.trCat=new Chart(el.getContext('2d'),{type:'bar',
-    data:{labels:pc.map(function(x){return x.label;}),datasets:[{data:pc.map(function(x){return x.count;}),backgroundColor:pc.map(function(x,i){return pal[i%pal.length];}),borderRadius:5}]},
+    data:{labels:pc.map(function(x){return x.label;}),datasets:[{data:pc.map(function(x){return x.count;}),backgroundColor:'#0e7490',borderRadius:4}]},
     options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
       plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return ' '+c.raw+' membre'+(c.raw>1?'s':'');}}}},
       scales:{x:{grid:{color:'rgba(0,0,0,.04)'},ticks:{font:{size:12},precision:0}},y:{grid:{display:false},ticks:{font:{size:12}}}}}});
@@ -2392,28 +2430,26 @@ function fCollab(f,btn){document.querySelectorAll('#clTabs .ft').forEach(functio
 // ─── CHARTS: ÉCONOMIE ───
 function kc(k){if(charts[k]){try{charts[k].destroy();}catch(e){}delete charts[k];}}
 
+// v4.27 : une seule teinte (la couleur ne codait rien de plus que le libellé), barres triées,
+// valeur et part du total écrites au bout de chaque barre. L'anneau, qui répétait ces parts, est retiré.
+var BARRE_ETIQ={id:'barreEtiq',afterDatasetsDraw:function(ch){
+  var o=ch.options.plugins.barreEtiq;if(!o||!o.total)return;
+  var ctx=ch.ctx,m=ch.getDatasetMeta(0);ctx.save();ctx.font='600 12px "DM Sans",system-ui,sans-serif';ctx.fillStyle='#334155';ctx.textBaseline='middle';
+  m.data.forEach(function(b,i){var v=ch.data.datasets[0].data[i];ctx.fillText(Number(v).toLocaleString('fr-CA')+' - '+Math.round(v/o.total*100)+' %',b.x+7,b.y);});ctx.restore();}};
 function renderBarChart(){
   kc('bar');var el=document.getElementById('barChart');if(!el)return;
   var ctx=el.getContext('2d');
-  charts.bar=new Chart(ctx,{type:'bar',
-    data:{labels:D.sectors.map(function(s){return s.name;}),datasets:[{data:D.sectors.map(function(s){return s.jobs;}),backgroundColor:C,borderRadius:5}]},
-    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return ' '+c.raw.toLocaleString('fr-CA')+' emplois';}}}},
+  var sec=D.sectors.slice().sort(function(a,b){return b.jobs-a.jobs;});
+  var total=sec.reduce(function(a,b){return a+b.jobs;},0)||1;
+  charts.bar=new Chart(ctx,{type:'bar',plugins:[BARRE_ETIQ],
+    data:{labels:sec.map(function(s){return s.name;}),datasets:[{data:sec.map(function(s){return s.jobs;}),backgroundColor:'#004159',borderRadius:4,barPercentage:.72}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,layout:{padding:{right:86}},
+      plugins:{legend:{display:false},barreEtiq:{total:total},
+        tooltip:{callbacks:{label:function(c){return ' '+c.raw.toLocaleString('fr-CA')+' emplois, '+Math.round(c.raw/total*100)+' % du total';}}}},
       scales:{x:{grid:{color:'rgba(0,0,0,.04)'},ticks:{callback:function(v){return v.toLocaleString('fr-CA');},font:{size:12}}},
-              y:{grid:{display:false},ticks:{font:{size:11}}}}}});
+              y:{grid:{display:false},ticks:{font:{size:12.5},color:'#334155'}}}}});
 }
-function renderDonutChart(){
-  kc('donut');var el=document.getElementById('donutChart');if(!el)return;
-  var ctx=el.getContext('2d');
-  var total=D.sectors.reduce(function(a,b){return a+b.jobs;},0);
-  charts.donut=new Chart(ctx,{type:'doughnut',
-    data:{labels:D.sectors.map(function(s){return s.name;}),datasets:[{data:D.sectors.map(function(s){return s.jobs;}),backgroundColor:C,borderWidth:2,borderColor:'#fff'}]},
-    options:{responsive:true,maintainAspectRatio:false,cutout:'62%',
-      plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return ' '+Math.round(c.raw/total*100)+'% - '+c.raw.toLocaleString('fr-CA')+' emp.';}}}}}});
-  document.getElementById('donutLegend').innerHTML=
-    D.sectors.slice(0,6).map(function(s,i){var pct=Math.round(s.jobs/total*100);return'<div class="dl-i"><div style="display:flex;align-items:center"><div class="dl-d" style="background:'+C[i]+'"></div>'+s.name+'</div><div class="dl-p">'+pct+' %</div></div>';}).join('')+
-    '<div class="dl-i" style="color:var(--muted);font-size:13px"><div>+'+(D.sectors.length-6)+' autres</div><div>—</div></div>';
-}
+function renderDonutChart(){}
 
 function renderMLChart(){
   kc('mlScore');var el=document.getElementById('mlScoreChart');if(!el)return;var ctx=el.getContext('2d');
@@ -2843,6 +2879,20 @@ function openDemoModal(code){
 }
 function closeDemoModal(){document.getElementById('demoModal').classList.remove('open');document.body.style.overflow='';}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDemoModal();});
+// v4.27 : chaque cellule des tableaux d'entreprises porte le libellé de sa colonne (fiches sur téléphone).
+(function(){
+  function etiq(t){
+    var th=[].map.call(t.querySelectorAll('thead th'),function(x){return x.textContent.replace(/[▲▼↑↓]/g,'').trim();});
+    [].forEach.call(t.tBodies[0]?t.tBodies[0].rows:[],function(r){
+      if(r.cells.length!==th.length)return;
+      [].forEach.call(r.cells,function(c,i){if(c.getAttribute('data-l')!==th[i])c.setAttribute('data-l',th[i]);});
+    });
+  }
+  function suivre(t){if(t._etq)return;t._etq=true;etiq(t);new MutationObserver(function(){etiq(t);}).observe(t,{childList:true,subtree:true});}
+  function go(){[].forEach.call(document.querySelectorAll('.co-table'),suivre);
+    new MutationObserver(function(){[].forEach.call(document.querySelectorAll('.co-table'),suivre);}).observe(document.body,{childList:true,subtree:true});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
 // ─── UX-UI v4.26 : menu Données, tiroir de navigation, accès clavier ───
 function menuDonnees(o){
   var m=document.getElementById('donMenu'),b=document.getElementById('donBtn');if(!m||!b)return;
@@ -3528,16 +3578,32 @@ function renderSdohPortrait(){
   var dets=D.sante.determinants||[], c=D.sante.cadre||{};
   var cad=document.getElementById('sdohCadre');
   if(cad)cad.innerHTML=c.reference?'<div class="rv-src" style="margin-top:0">'+c.reference+'</div>':'';
-  document.getElementById('sdohGrid').innerHTML=dets.map(function(d,i){
-    var a=!!d.indicator;
-    return '<div class="det-card" style="--det-color:'+(a?'var(--sa700)':'var(--border)')+'">'+
-      '<div class="det-no">'+(d.no||i+1)+'</div>'+
-      '<div class="det-name">'+d.name+'</div>'+
-      (a?'<span class="prov prov-reel" style="margin-left:0">Réel</span>':'<span class="prov prov-todo" style="margin-left:0">À compléter</span>')+
-      (d.source?'<span class="det-source '+srcClass(d.source)+'" style="margin-left:6px">'+d.source+'</span>':'')+
-      '<div class="det-indicator">'+(a?d.indicator:(d.aDocumenter||'Aucune donnée locale.'))+'</div>'+
-      (d.link?'<div class="det-link">'+d.link+'</div>':'')+'</div>';
+  // v4.27 : la fiche montre le titre, les pastilles et la lecture en une phrase; les chiffres,
+  // les sources et la voix du milieu s'ouvrent au clic. Sans phrase de lecture, les chiffres restent visibles.
+  document.getElementById('sdohGrid').innerHTML=
+   '<div class="det-outils"><button class="btn" id="detTout" aria-pressed="false" onclick="detTout(this)">Tout déplier</button></div>'+
+   dets.map(function(d,i){
+    var a=!!d.indicator, txt=a?d.indicator:(d.aDocumenter||'Aucune donnée locale.'), repli=!!d.link;
+    return '<div class="det-card'+(repli?' det-repli':'')+'" style="--det-color:'+(a?'var(--sa700)':'var(--border)')+'">'+
+      '<div class="det-tete"><div class="det-no">'+(d.no||i+1)+'</div><div class="det-name">'+d.name+'</div></div>'+
+      '<div class="det-tags">'+(a?'<span class="prov prov-reel" style="margin-left:0">Réel</span>':'<span class="prov prov-todo" style="margin-left:0">À compléter</span>')+
+      (d.source?'<span class="det-source '+srcClass(d.source)+'">'+d.source+'</span>':'')+'</div>'+
+      (d.link?'<div class="det-link">'+d.link+'</div>':'')+
+      '<div class="det-indicator">'+txt+'</div>'+
+      '<button class="det-plus" aria-expanded="false" onclick="detOuvrir(this)"><span class="det-plus-t">Chiffres, sources et terrain</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>'+
+      '</div>';
   }).join('');
+}
+function detOuvrir(b,etat){
+  var c=b.closest('.det-card');if(!c)return;
+  var o=(typeof etat==='boolean')?etat:!c.classList.contains('ouvert');
+  c.classList.toggle('ouvert',o);b.setAttribute('aria-expanded',String(o));
+  b.querySelector('.det-plus-t').textContent=o?'Replier':'Chiffres, sources et terrain';
+}
+function detTout(b){
+  var o=b.getAttribute('aria-pressed')!=='true';
+  document.querySelectorAll('#sdohGrid .det-plus').forEach(function(x){detOuvrir(x,o);});
+  b.setAttribute('aria-pressed',String(o));b.textContent=o?'Tout replier':'Tout déplier';
 }
 function renderSdohRadar(){}
 

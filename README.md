@@ -1,4 +1,4 @@
-# Tableau de bord territorial - MRC du Granit (v4.26)
+# Tableau de bord territorial - MRC du Granit (v4.27)
 
 Outil interne de développement territorial à trois piliers (économie, aménagement, santé). Hébergé sur GitHub Pages.
 
@@ -28,6 +28,14 @@ Outil interne de développement territorial à trois piliers (économie, aménag
 | `data/appariement.json` | Liens entre les fiches locales et le Registraire (par NEQ) |
 
 Ces fichiers doivent se trouver dans le même dossier du dépôt.
+
+## Nouveautés de la version 4.27 (lisibilité, sans dédoublement)
+
+- Aperçu général : l'anneau « Répartition des emplois » est retiré, il répétait le graphique à barres. Les barres sont triées, d'une seule teinte, avec le nombre d'emplois et la part du total au bout de chaque barre. Le graphique des catégories touristiques passe aussi à une teinte.
+- Aperçu général : les deux listes de repères n'en forment plus qu'une. Le repère « Population totale » n'y est plus répété, la phrase de synthèse le dit déjà. La ligne « Données à jour » tient sur une ligne; la source s'affiche au survol et dans la Légende.
+- Portrait des déterminants : chaque fiche montre le titre, les pastilles et la lecture en une phrase. Les chiffres, les sources et la voix du milieu s'ouvrent au clic (« Chiffres, sources et terrain »), ou d'un coup avec « Tout déplier ». Le rapport imprimé garde tout le détail.
+- Sur téléphone, les tableaux d'entreprises (registre, répertoire local, tourisme) s'affichent en fiches, une par entreprise, sans défilement horizontal.
+- Aucun ancrage renommé. `#donutChart` et `#donutLegend` n'existent plus; `renderDonutChart()` reste défini et ne fait rien.
 
 ## Nouveautés de la version 4.26 (ergonomie et interface)
 

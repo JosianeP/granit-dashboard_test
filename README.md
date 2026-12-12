@@ -1,4 +1,4 @@
-# Tableau de bord territorial - MRC du Granit (v4.30)
+# Tableau de bord territorial - MRC du Granit (v4.31)
 
 Outil interne de développement territorial à trois piliers (économie, aménagement, santé). Hébergé sur GitHub Pages.
 
@@ -28,6 +28,14 @@ Outil interne de développement territorial à trois piliers (économie, aménag
 | `data/appariement.json` | Liens entre les fiches locales et le Registraire (par NEQ) |
 
 Ces fichiers doivent se trouver dans le même dossier du dépôt.
+
+## Nouveautés de la version 4.31 (arbitrages sur les valeurs en suspens)
+
+- Petite enfance : le 34,9 % d'enfants de maternelle vulnérables est confirmé et sourcé (EQDEM 2022, feuillet du RLS du Granit, Santé publique de l'Estrie; près de 80 enfants, écart significatif avec le reste du Québec). La mention « source à préciser » est retirée.
+- Acéricole : « 2e au Québec en érablières (19 455 ha, 62,3 % de l'Estrie) », introuvable dans les sources, est remplacé par l'énoncé du site de la MRC (2e au Québec pour la production de sirop d'érable, plus de 5 millions d'entailles, plus de 600 entreprises).
+- Bois, panneaux et meubles : la valeur 2024 de la vue Tendances passe de 1 950 à 1 750, comme l'Aperçu. Aucune source officielle ne donne ce regroupement; le répertoire local recense 1 365 emplois dans 24 fiches.
+- Logement social : « 6 % du parc » devient « 6 % du parc locatif » (144 logements pour 2 370 ménages locataires).
+- Non tranché, faute de donnée accessible : la répartition des permis de bâtir par type (tableau de l'ISQ par MRC, page dynamique), les affectations du schéma en hectares et les conversions chalet-résidence. Données Québec ne diffuse pas ces jeux pour la MRC du Granit.
 
 ## Nouveautés de la version 4.30 (valeurs liées)
 

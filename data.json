@@ -115,7 +115,7 @@
       "dir": "up",
       "cat": "primaire",
       "icon": "s5",
-      "desc": "2e au QC en érablières (19 455 ha, 62,3 % de l'Estrie). Érablière-école Saint-Romain (15 000 entailles bio), CFP Le Granit, L'Érable a son meilleur, Marché Ruisseau d'Or (Piopolis)."
+      "desc": "2e au Québec pour la production de sirop d'érable, avec plus de 5 millions d'entailles et plus de 600 entreprises (MRC du Granit). Érablière-école Saint-Romain (15 000 entailles bio), CFP Le Granit, L'Érable a son meilleur, Marché Ruisseau d'Or (Piopolis)."
     },
     {
       "id": "s6",
@@ -4769,7 +4769,7 @@
         1750,
         1850,
         1900,
-        1950
+        1750
       ],
       "Acéricole": [
         390,
@@ -5026,7 +5026,7 @@
         "no": 5,
         "name": "Développement de la petite enfance",
         "source": "Milieu de vie",
-        "indicator": "34,9 % des enfants de maternelle 5 ans sont vulnérables dans au moins un domaine de leur développement, contre 28,7 % au Québec (valeur reprise du portrait antérieur; source à préciser). {{places_garde}} places reconnues en services de garde éducatifs, dont 45 en pouponnière (ministère de la Famille, fichiers du 3 novembre 2026).",
+        "indicator": "34,9 % des enfants de maternelle 5 ans sont vulnérables dans au moins un domaine de leur développement, contre 28,7 % au Québec (EQDEM 2022, feuillet du RLS du Granit, Santé publique de l'Estrie), soit près de 80 enfants; l'écart avec le reste du Québec est statistiquement significatif. {{places_garde}} places reconnues en services de garde éducatifs, dont 45 en pouponnière (ministère de la Famille, fichiers du 3 novembre 2026).",
         "link": "Les premières années orientent la santé, la scolarité et le revenu de toute une vie; l'accès à un service de garde en fait partie.",
         "real": true
       },
@@ -5044,7 +5044,7 @@
         "no": 7,
         "name": "Logement",
         "source": "Aménagement du territoire",
-        "indicator": "Valeur foncière moyenne des unifamiliales {{valeur_fonciere}} $ (ISQ 2026). Permis {{permis}} M$ ({{permis_annee}}), conversion villégiature → résidence principale. DSP Estrie - Faits saillants RLS du Granit, avril 2025 : 144 logements sociaux (HLM) en 2021, soit 6 % du parc (léger recul vs 7 % en 2016).",
+        "indicator": "Valeur foncière moyenne des unifamiliales {{valeur_fonciere}} $ (ISQ 2026). Permis {{permis}} M$ ({{permis_annee}}), conversion villégiature → résidence principale. DSP Estrie - Faits saillants RLS du Granit, avril 2025 : {{logements_sociaux}} logements sociaux (HLM) en 2021, soit 6 % du parc locatif (léger recul vs 7 % en 2016).",
         "link": "La rareté de logements abordables affecte l'attraction de main-d'œuvre, dont les infirmières et le personnel de soins.",
         "real": true
       },

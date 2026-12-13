@@ -348,6 +348,24 @@
       ]
     });
 
+    /* ── MRC - Accès aux soins (v4.32) : vues « Accès aux soins et distances » et « Vue d'ensemble » du pilier Santé ── */
+    if (D.sante && D.sante.acces) sheets.push({
+      name: 'MRC - Accès aux soins', kind: 'mrc', intro: 'Installations du réseau de la santé sur le territoire et passerelles entre le pilier Santé et les autres piliers. Les distances par municipalité sont calculées par la plateforme à partir des coordonnées saisies ici.',
+      blocks: [
+        { type: 'fields', title: 'Installations - source', items: [fld('sante.acces.maj', 'Version du fichier source (AAAA-MM-JJ)', 'text'), fld('sante.acces.source', 'Source affichée', 'text'), fld('sante.acces.note', 'Note affichée', 'text')] },
+        { type: 'table', id: 'acInstallations', title: 'Installations du réseau', path: 'sante.acces.installations', keyOf: ix('i'),
+          columns: [col('nom', 'Installation', 'text', { width: 54, required: true }), col('muni', 'Municipalité', 'text', { width: 20 }), col('adresse', 'Adresse', 'text', { width: 26 }),
+            col('missions', 'Services offerts', 'list', { width: 50 }), col('lon', 'Longitude', 'num', { decimals: 4, width: 12 }), col('lat', 'Latitude', 'num', { decimals: 4, width: 12 }),
+            col('hopital', 'Hôpital', 'bool', { width: 10 }), col('clsc', 'Point de service de CLSC', 'bool', { width: 12 })],
+          allowAdd: true, spare: 3, newItem: function () { return { nom: '', muni: '', adresse: '', missions: [], lon: null, lat: null, hopital: false, clsc: false }; },
+          note: LIST_NOTE + ' Une seule installation porte la mention Hôpital : c\'est d\'elle que partent les distances. Les lignes marquées CLSC servent au calcul du point de service le plus proche. Coordonnées en degrés décimaux (longitude négative au Québec).' },
+        { type: 'table', id: 'saPasserelles', title: 'Passerelles avec les autres piliers', path: 'sante.passerelles', keyOf: ix('p'),
+          columns: [col('det', 'Déterminant (identifiant)', 'text', { width: 16, required: true }), col('texte', 'Texte affiché', 'text', { width: 80 }), col('vue', 'Vue liée (identifiant)', 'text', { width: 18 }), col('vueLabel', 'Libellé du lien', 'text', { width: 28 })],
+          allowAdd: true, spare: 3, newItem: function () { return { det: '', texte: '', vue: '', vueLabel: '' }; },
+          note: 'Déterminant : identifiant de dss01 à dss17, dans l\'ordre du portrait. Le texte peut contenir des valeurs liées entre accolades doubles, par exemple {{population}}; la liste des jetons est dans la Légende, bloc « Valeurs liées ».' }
+      ]
+    });
+
     /* ── compléments des feuilles existantes ── */
     pushAll(sheetByName('MRC - Général'), [
       txts('Repères de revenu - paramètres', [['reperesRevenu.annee', 'Année de référence'], ['reperesRevenu.seuilMfrUnePersonne', 'Seuil de la Mesure de faible revenu - une personne', '$', 'int']]),

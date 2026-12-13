@@ -36,7 +36,8 @@ Ces fichiers doivent se trouver dans le même dossier du dépôt.
 - La vue « Éloignement territorial » devient « Accès aux soins et distances » (même identifiant `#view-sa-vuln`). L'indice d'éloignement sur 100, bâti sur des points attribués sans mesure, est retiré de la vue, de la carte d'accueil et du rapport.
 - À sa place : les six installations du réseau sur le territoire (fichier M02 du MSSS sur Données Québec, version du 7 décembre 2026) et, pour chaque municipalité, la distance à vol d'oiseau jusqu'à l'hôpital de Lac-Mégantic et jusqu'au CLSC le plus proche, avec la population et les 65 ans et plus. Données dans `sante.acces`.
 - Sur la carte d'accueil, l'indicateur « Distance de l'hôpital, à vol d'oiseau » remplace l'indice.
-- À faire : `sante.acces` et `sante.passerelles` ne sont pas dans le chiffrier Excel (`granit-excel.js` non touché). La liste des installations a été lue par tranches dans le fichier public; elle est à valider auprès du réseau.
+- Le chiffrier Excel gagne une feuille « MRC - Accès aux soins » (installations, coordonnées, passerelles), ajoutée dans `granit-excel.js`.
+- La liste des installations a été lue par tranches dans le fichier public; elle est à valider auprès du réseau.
 
 ## Nouveautés de la version 4.31 (arbitrages sur les valeurs en suspens)
 

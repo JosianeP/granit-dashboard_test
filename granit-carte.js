@@ -28,13 +28,17 @@
     { k: 'gar', l: 'Places de garde en installation', u: 'places', d: 0,
       v: function (m) { var x = lg(m.name), o = x && x.garderies; return o && o.real ? (o.placesTotal || 0) : null; },
       note: 'CPE et garderies reconnus par le ministère de la Famille. Le milieu familial n\'est pas réparti par municipalité.' },
-    { k: 'vul', l: 'Indice d\'éloignement territorial', u: '/ 100', d: 0, besoin: 'vul',
-      v: function (m) { return window.computeVulnerability(m); }, note: 'Indice analytique fondé sur la ruralité, la densité et la distance. Ce n\'est pas un indice de défavorisation.' }
+    { k: 'dis', l: 'Distance de l\'hôpital, à vol d\'oiseau', u: 'km', d: 0,
+      v: function (m) {
+        var a = window.D.sante && window.D.sante.acces, h = a && (a.installations || []).filter(function (i) { return i.hopital; })[0];
+        var f = G && (G.features || []).filter(function (x) { return String(x.properties.code) === String(m.code); })[0];
+        if (!h || !f || !f.properties.centre || typeof window.saKm !== 'function') return null;
+        return window.saKm(f.properties.centre, [h.lon, h.lat]);
+      }, note: 'Du centre géographique de la municipalité à l\'hôpital de Lac-Mégantic (fichier M02 du MSSS). La distance par la route est plus longue.' }
   ];
   function dispo() {
     return INDIC.filter(function (i) {
       if (i.besoin === 'reg' && !regPret()) return false;
-      if (i.besoin === 'vul' && typeof window.computeVulnerability !== 'function') return false;
       return (window.D.municipalities || []).some(function (m) { try { return i.v(m) != null; } catch (e) { return false; } });
     });
   }

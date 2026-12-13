@@ -5298,7 +5298,135 @@
     "cadre": {
       "nom": "Déterminants sociaux de la santé en contexte canadien",
       "reference": "Liste des déterminants adaptée de Raphael, Bryant, Mikkonen et Raphael (2020), Social Determinants of Health: The Canadian Facts, 2e édition."
-    }
+    },
+    "acces": {
+      "maj": "2026-12-07",
+      "source": "Ministère de la Santé et des Services sociaux, fichier M02 des installations (Données Québec, licence CC BY 4.0), version du 7 décembre 2026. Distances calculées à vol d'oiseau entre le centre géographique de chaque municipalité et l'installation; la distance par la route est plus longue.",
+      "note": "Liste tirée du fichier public par extraction manuelle, à valider auprès du réseau local de services.",
+      "installations": [
+        {
+          "nom": "Centre multiservices de santé et de services sociaux du Granit",
+          "muni": "Lac-Mégantic",
+          "adresse": "3569, rue Laval",
+          "missions": [
+            "Hôpital de soins généraux et spécialisés",
+            "Hébergement et soins de longue durée",
+            "CLSC"
+          ],
+          "lon": -70.9058,
+          "lat": 45.5886,
+          "hopital": true,
+          "clsc": true
+        },
+        {
+          "nom": "CLSC et CHSLD de Lambton",
+          "muni": "Lambton",
+          "adresse": "310-A, rue Principale",
+          "missions": [
+            "CLSC",
+            "Hébergement et soins de longue durée"
+          ],
+          "lon": -71.0961,
+          "lat": 45.8295,
+          "hopital": false,
+          "clsc": true
+        },
+        {
+          "nom": "CLSC de Saint-Ludger",
+          "muni": "Saint-Ludger",
+          "adresse": "210, rue La Salle",
+          "missions": [
+            "CLSC"
+          ],
+          "lon": -70.6914,
+          "lat": 45.7411,
+          "hopital": false,
+          "clsc": true
+        },
+        {
+          "nom": "Point de service de Lac-Mégantic",
+          "muni": "Lac-Mégantic",
+          "adresse": "3569, rue Laval",
+          "missions": [
+            "Réadaptation en dépendance"
+          ],
+          "lon": -70.9058,
+          "lat": 45.5886,
+          "hopital": false,
+          "clsc": false
+        },
+        {
+          "nom": "Centre de réadaptation en déficience physique et de protection et de réadaptation pour les jeunes en difficulté d'adaptation du Granit",
+          "muni": "Lac-Mégantic",
+          "adresse": "6435, rue Notre-Dame",
+          "missions": [
+            "Protection de l'enfance et de la jeunesse",
+            "Réadaptation en déficience physique",
+            "Réadaptation pour les jeunes en difficulté d'adaptation"
+          ],
+          "lon": -70.8754,
+          "lat": 45.5708,
+          "hopital": false,
+          "clsc": false
+        },
+        {
+          "nom": "Centre d'activités de jour du Granit",
+          "muni": "Lac-Mégantic",
+          "adresse": "6435, rue Notre-Dame",
+          "missions": [
+            "Réadaptation en déficience intellectuelle et en trouble du spectre de l'autisme"
+          ],
+          "lon": -70.8754,
+          "lat": 45.5709,
+          "hopital": false,
+          "clsc": false
+        }
+      ]
+    },
+    "passerelles": [
+      {
+        "det": "dss01",
+        "texte": "Revenu d'emploi médian de {{revenu_median}} $, soit {{ecart_revenu_qc}} % par rapport au Québec.",
+        "vue": "eco-overview",
+        "vueLabel": "Aperçu général"
+      },
+      {
+        "det": "dss03",
+        "texte": "{{travailleurs}} travailleurs de 25 à 64 ans, pour un taux de travailleurs de {{taux_travailleurs}} %.",
+        "vue": "eco-mainoeuvre",
+        "vueLabel": "Emploi"
+      },
+      {
+        "det": "dss05",
+        "texte": "{{places_garde}} places de garde reconnues, dont {{places_milieu_familial}} en milieu familial.",
+        "vue": "eco-housing",
+        "vueLabel": "Logements et garderies"
+      },
+      {
+        "det": "dss07",
+        "texte": "{{logements_occupes}} logements occupés et {{logements_sociaux}} logements sociaux.",
+        "vue": "eco-housing",
+        "vueLabel": "Logements et garderies"
+      },
+      {
+        "det": "dss10",
+        "texte": "Six installations du réseau, dont l'hôpital de Lac-Mégantic et trois points de service de CLSC.",
+        "vue": "sa-vuln",
+        "vueLabel": "Accès aux soins et distances"
+      },
+      {
+        "det": "dss17",
+        "texte": "{{population}} personnes sur {{superficie}} km², soit {{densite}} habitants au km²; {{part_65}} % ont 65 ans ou plus.",
+        "vue": "eco-demo",
+        "vueLabel": "Portrait démographique"
+      },
+      {
+        "det": "dss17",
+        "texte": "Sept outils de planification du territoire, dont quatre rattachés à un déterminant.",
+        "vue": "am-plans",
+        "vueLabel": "Plans et stratégie"
+      }
+    ]
   },
   "portraitLGP": {
     "source": "LGP - Table des MRC de l'Estrie, « Portrait économique sectoriel et pistes de collaboration inter-MRC » (avril 2026). Données : Statistique Canada (36-10-0711-01, 36-10-0489-01, 33-10-0551-01, 16-10-0117-01), Registraire des entreprises du Québec (Civision), base Scott's, validations des MRC. PIB 2022 (dollars courants), ratios de ventes 2024.",

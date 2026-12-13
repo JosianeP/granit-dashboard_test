@@ -1,4 +1,4 @@
-# Tableau de bord territorial - MRC du Granit (v4.31)
+# Tableau de bord territorial - MRC du Granit (v4.32)
 
 Outil interne de développement territorial à trois piliers (économie, aménagement, santé). Hébergé sur GitHub Pages.
 
@@ -28,6 +28,15 @@ Outil interne de développement territorial à trois piliers (économie, aménag
 | `data/appariement.json` | Liens entre les fiches locales et le Registraire (par NEQ) |
 
 Ces fichiers doivent se trouver dans le même dossier du dépôt.
+
+## Nouveautés de la version 4.32 (pilier Santé : vue d'ensemble et accès aux soins)
+
+- Nouvelle vue « Vue d'ensemble », première du pilier Santé (`#view-sa-ensemble`). Pour chacun des 17 déterminants, elle croise ce que la plateforme contient déjà : chiffres locaux, constats du milieu, parole citoyenne, leviers, décisions tracées et suivis des effets. Une phrase de synthèse et le bloc « Où porter le regard » sont calculés à partir de ces croisements; rien n'y est saisi à la main.
+- Bloc « Passerelles avec les autres piliers » (`sante.passerelles` dans `data.json`) : les valeurs viennent des jetons de valeurs liées et chaque ligne renvoie à la vue d'origine.
+- La vue « Éloignement territorial » devient « Accès aux soins et distances » (même identifiant `#view-sa-vuln`). L'indice d'éloignement sur 100, bâti sur des points attribués sans mesure, est retiré de la vue, de la carte d'accueil et du rapport.
+- À sa place : les six installations du réseau sur le territoire (fichier M02 du MSSS sur Données Québec, version du 7 décembre 2026) et, pour chaque municipalité, la distance à vol d'oiseau jusqu'à l'hôpital de Lac-Mégantic et jusqu'au CLSC le plus proche, avec la population et les 65 ans et plus. Données dans `sante.acces`.
+- Sur la carte d'accueil, l'indicateur « Distance de l'hôpital, à vol d'oiseau » remplace l'indice.
+- À faire : `sante.acces` et `sante.passerelles` ne sont pas dans le chiffrier Excel (`granit-excel.js` non touché). La liste des installations a été lue par tranches dans le fichier public; elle est à valider auprès du réseau.
 
 ## Nouveautés de la version 4.31 (arbitrages sur les valeurs en suspens)
 

@@ -1,9 +1,292 @@
 {
- "_source": "Registraire des entreprises du Québec, Registre des entreprises (données ouvertes), Données Québec, extraction du 2026-12-04. Licence CC BY-NC-SA 4.0. Renseignements déclarés par les entreprises; adresses des personnes physiques absentes du jeu de données.",
- "depuis": "2026-11-20",
- "jusqu_a": "2026-12-04",
- "nouvelles": [],
- "reactivees": [],
- "radiees": [],
- "disparues_du_jeu": []
+ "_source": "Registraire des entreprises du Québec, Registre des entreprises (données ouvertes), Données Québec, extraction du 2026-12-18. Licence CC BY-NC-SA 4.0. Renseignements déclarés par les entreprises; adresses des personnes physiques absentes du jeu de données.",
+ "depuis": "2026-12-04",
+ "jusqu_a": "2026-12-18",
+ "nouvelles": [
+  {
+   "neq": "1145553369",
+   "nom": "LES DISTRIBUTIONS SERGE BÉLANGER",
+   "muni": "Notre-Dame-des-Bois",
+   "cae_desc": "DISTRIBUTION DE PRODUITS LAITIERS"
+  },
+  {
+   "neq": "1147463633",
+   "nom": "9060-0784 QUÉBEC INC.",
+   "muni": "Stratford",
+   "cae_desc": "INVESTIGATION"
+  },
+  {
+   "neq": "1161711602",
+   "nom": "GESTION SYMPALYS INC.",
+   "muni": "Lac-Mégantic",
+   "cae_desc": "Services-conseils en gestion stratégique et valorisation en propriété intellectuelle"
+  },
+  {
+   "neq": "1164206493",
+   "nom": "9178-4033 QUÉBEC INC.",
+   "muni": "Lac-Mégantic",
+   "cae_desc": "-"
+  },
+  {
+   "neq": "1163133524",
+   "nom": "ESTRIE-MIEL INC.",
+   "muni": "Stratford",
+   "cae_desc": "PROMOUVOIR LA MISE EN MARCHÉ DES PRODUITS APICOLES"
+  },
+  {
+   "neq": "1165164618",
+   "nom": "STUDIO D'ENREGISTREMENT PRODUCSON-NG INC.",
+   "muni": "Lac-Mégantic",
+   "cae_desc": "STUDIO D'ENREGISTREMENT"
+  },
+  {
+   "neq": "1172836182",
+   "nom": "Gaer",
+   "muni": "Notre-Dame-des-Bois",
+   "cae_desc": "-"
+  },
+  {
+   "neq": "1173772535",
+   "nom": "9380-6412 Québec inc.",
+   "muni": "Nantes",
+   "cae_desc": "Service de consultant en génie conseil"
+  },
+  {
+   "neq": "1173661175",
+   "nom": "Distribution Végétale Inc.",
+   "muni": "Lac-Mégantic",
+   "cae_desc": "Importation et distribution de produits de coiffure de type végétal"
+  },
+  {
+   "neq": "1174694233",
+   "nom": "Les Granits du Lac Aylmer Inc.",
+   "muni": "Lac-Drolet",
+   "cae_desc": "Installateur de surfaces solides, notamment des comptoirs en granit"
+  },
+  {
+   "neq": "1182869785",
+   "nom": "9582-4843 Québec inc.",
+   "muni": "Lac-Mégantic",
+   "cae_desc": "-"
+  },
+  {
+   "neq": "1182857616",
+   "nom": "Gestion C. Dallaire inc.",
+   "muni": "Lac-Mégantic",
+   "cae_desc": "-"
+  },
+  {
+   "neq": "1182806324",
+   "nom": "9581-1352 Québec inc.",
+   "muni": "Frontenac",
+   "cae_desc": "-"
+  },
+  {
+   "neq": "1182819509",
+   "nom": "Rencontres Musicales de Mégantic",
+   "muni": "Lac-Mégantic",
+   "cae_desc": ""
+  },
+  {
+   "neq": "1182824608",
+   "nom": "COOP DE SOLIDARITÉ DE ST-SÉBASTIEN",
+   "muni": "Saint-Sébastien",
+   "cae_desc": "Dépanneur incluant la vente au détail de boissons alcoolisées (bières et vins)."
+  },
+  {
+   "neq": "1182857939",
+   "nom": "9582-2169 Québec inc.",
+   "muni": "Lac-Mégantic",
+   "cae_desc": "-"
+  },
+  {
+   "neq": "1182869546",
+   "nom": "9582-4819 Québec inc.",
+   "muni": "Lac-Mégantic",
+   "cae_desc": "-"
+  },
+  {
+   "neq": "1182842238",
+   "nom": "SUCRERIE DES GRANDS DUQ INC.",
+   "muni": "Saint-Ludger",
+   "cae_desc": "-"
+  },
+  {
+   "neq": "1182806589",
+   "nom": "9581-1428 Québec inc.",
+   "muni": "Frontenac",
+   "cae_desc": "-"
+  },
+  {
+   "neq": "1182856998",
+   "nom": "GESTION FORESTIÈRE BÉLANGER INC.",
+   "muni": "Lac-Mégantic",
+   "cae_desc": "-"
+  },
+  {
+   "neq": "1182832841",
+   "nom": "Compte sur Marie 2027 inc.",
+   "muni": "Sainte-Cécile-de-Whitton",
+   "cae_desc": "-"
+  },
+  {
+   "neq": "1182840463",
+   "nom": "Technologies Jibary inc.",
+   "muni": "Frontenac",
+   "cae_desc": "Conception, développement et vente par abonnement de logiciels en ligne."
+  },
+  {
+   "neq": "3382791047",
+   "nom": "KMDA S.E.C.",
+   "muni": "Frontenac",
+   "cae_desc": "-"
+  },
+  {
+   "neq": "1182791955",
+   "nom": "Érablière Frontenac Inc.",
+   "muni": "Saint-Augustin-de-Woburn",
+   "cae_desc": "-"
+  },
+  {
+   "neq": "1182793472",
+   "nom": "SÉNIOR DÉMÉNAGEMENT INC.",
+   "muni": "Lac-Drolet",
+   "cae_desc": "ENTREPRISE DE DÉMÉNAGEMENT"
+  },
+  {
+   "neq": "2241142928",
+   "nom": "COMP SEC ML",
+   "muni": "Lac-Mégantic",
+   "cae_desc": "COMPTABILITÉ COMPLÈTE POUR TRAVAILLEURS AUTONOMES"
+  },
+  {
+   "neq": "2245118668",
+   "nom": "Café Bistro La Brûlerie",
+   "muni": "Lac-Mégantic",
+   "cae_desc": "-"
+  },
+  {
+   "neq": "2247478524",
+   "nom": "construction frederic roy",
+   "muni": "Notre-Dame-des-Bois",
+   "cae_desc": "-"
+  },
+  {
+   "neq": "2264989940",
+   "nom": "Ferme les Prés d'émeraude",
+   "muni": "Notre-Dame-des-Bois",
+   "cae_desc": "TRAVAUX D'ACÉRICULTURE"
+  },
+  {
+   "neq": "2265211740",
+   "nom": "FRANKY SHOP",
+   "muni": "Marston",
+   "cae_desc": "DÉBOSSELAGE, PEINTURE VENTES DE PIÈCES D'AUTOMOBILES"
+  },
+  {
+   "neq": "2282810607",
+   "nom": "",
+   "muni": "Lac-Drolet",
+   "cae_desc": "-"
+  },
+  {
+   "neq": "2282820770",
+   "nom": "Devenia",
+   "muni": "Frontenac",
+   "cae_desc": "Exploitation d'une plateforme web d'exploration de carrières, de tests d'aptitudes et de présentation vidéo de métiers."
+  },
+  {
+   "neq": "2282856022",
+   "nom": "CAROSSIER HENDERSON",
+   "muni": "Lac-Mégantic",
+   "cae_desc": "-"
+  }
+ ],
+ "reactivees": [
+  {
+   "neq": "1170802509",
+   "nom": "9319-4066 Québec inc.",
+   "muni": "Lac-Mégantic",
+   "cae_desc": "Conseil en gestion et en communication"
+  },
+  {
+   "neq": "1172838543",
+   "nom": "9361-3131 Québec inc.",
+   "muni": "Lambton",
+   "cae_desc": "-"
+  }
+ ],
+ "radiees": [
+  {
+   "neq": "1141250481",
+   "nom": "CENTRE D'INTERPRÉTATION DES TRACTEURS ANTIQUES INC.",
+   "muni": "Saint-Romain",
+   "cae_desc": "PROMOTION TOURISTIQUE"
+  },
+  {
+   "neq": "1147750518",
+   "nom": "RÉNOVATION RENÉ PLANTE INC.",
+   "muni": "Stratford",
+   "cae_desc": "RÉNOVATION"
+  },
+  {
+   "neq": "1165125205",
+   "nom": "GESTION I.V. INC.",
+   "muni": "Stratford",
+   "cae_desc": "COMPAGNIE DE GESTION"
+  },
+  {
+   "neq": "1166284886",
+   "nom": "9217-2428 QUÉBEC INC.",
+   "muni": "Stratford",
+   "cae_desc": "GESTION DE PORTEFEUILLE"
+  },
+  {
+   "neq": "3341666827",
+   "nom": "IMMEUBLES DE COURVAL ENR.",
+   "muni": "Lac-Mégantic",
+   "cae_desc": "GESTION D'IMMEUBLES"
+  },
+  {
+   "neq": "1173146342",
+   "nom": "9367-4448 Québec inc.",
+   "muni": "Milan",
+   "cae_desc": "-"
+  },
+  {
+   "neq": "1176449172",
+   "nom": "SERVICE ACÉRIPRO VADNAIS INC.",
+   "muni": "Sainte-Cécile-de-Whitton",
+   "cae_desc": "-"
+  },
+  {
+   "neq": "1178242880",
+   "nom": "9480-5496 Québec inc.",
+   "muni": "Sainte-Cécile-de-Whitton",
+   "cae_desc": "-"
+  },
+  {
+   "neq": "1180281355",
+   "nom": "Les Éditions Viscéral",
+   "muni": "Notre-Dame-des-Bois",
+   "cae_desc": "Promouvoir l’éducation et la santé par la publication et la distribution de contenu éducatif spirituel et intuitif visant le bien-être spirituel et mental, sous formes écrites, visuelles, et tout autre format ou support physique ou électronique"
+  },
+  {
+   "neq": "1182266172",
+   "nom": "GA Assurance inc.",
+   "muni": "Lac-Mégantic",
+   "cae_desc": "-"
+  }
+ ],
+ "disparues_du_jeu": [
+  "1142286542",
+  "1162584644",
+  "1174990359",
+  "1178893559",
+  "2248628572",
+  "2266561564",
+  "2269404424",
+  "2281045643",
+  "2281485518"
+ ]
 }

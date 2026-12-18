@@ -1,5 +1,5 @@
 {
- "_source": "Registraire des entreprises du Québec, Registre des entreprises (données ouvertes), Données Québec, extraction du 2026-12-04. Licence CC BY-NC-SA 4.0. Renseignements déclarés par les entreprises; adresses des personnes physiques absentes du jeu de données.",
+ "_source": "Registraire des entreprises du Québec, Registre des entreprises (données ouvertes), Données Québec, extraction du 2026-12-18. Licence CC BY-NC-SA 4.0. Renseignements déclarés par les entreprises; adresses des personnes physiques absentes du jeu de données.",
  "serie": [
   {
    "date": "2026-12-04",
@@ -28,6 +28,35 @@
    "par_rattachement": {
     "etablissement": 391,
     "domicile": 2355
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "total_actives": 2762,
+   "par_municipalite": {
+    "Lac-Mégantic": 714,
+    "Frontenac": 217,
+    "Lambton": 291,
+    "Nantes": 150,
+    "Notre-Dame-des-Bois": 119,
+    "Stratford": 150,
+    "Lac-Drolet": 131,
+    "Saint-Ludger": 161,
+    "Marston": 75,
+    "Sainte-Cécile-de-Whitton": 106,
+    "Saint-Romain": 123,
+    "Audet": 75,
+    "Saint-Sébastien": 97,
+    "Saint-Augustin-de-Woburn": 88,
+    "Stornoway": 92,
+    "Saint-Robert-Bellarmin": 27,
+    "Piopolis": 72,
+    "Milan": 48,
+    "Val-Racine": 26
+   },
+   "par_rattachement": {
+    "etablissement": 394,
+    "domicile": 2368
    }
   }
  ]
